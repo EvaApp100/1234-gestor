@@ -3,23 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- Color dinámico de barra de navegador sincronizado con el tema activo -->
     <meta id="meta-theme-color" name="theme-color" content="#234E3D">
+    <!-- Soporte PWA en iOS y Android para GitHub Pages -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>La Saca · Organizador de Regalos</title>
-    
-    <!-- PWA Manifest para GitHub Pages -->
     <link rel="manifest" href="./manifest.json">
-    
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+    <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png">
+
+    <title>La Saca · Organizador de Regalos</title>
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+
+    <!-- Tipografías -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Lucide Icons -->
+
+    <!-- Iconos Lucide -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <script>
@@ -36,12 +40,12 @@
                     }
                 }
             }
-        }
+        };
     </script>
 
     <style>
         /* =====================================================================
-           SISTEMA DE 5 TEMAS / SKINS VISUALES (CSS VARIABLES)
+           SISTEMA DE 5 TEMAS / SKINS VISUALES
            ===================================================================== */
         :root, [data-theme="nordic"] {
             --bg-app: #F7F5F0;
@@ -141,7 +145,6 @@
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        /* Clases semánticas conectadas al tema activo */
         .theme-header { background-color: var(--bg-header); border-color: var(--border-color); }
         .theme-card { background-color: var(--bg-card); border-color: var(--border-color); }
         .theme-subtle { background-color: var(--bg-subtle); }
@@ -156,13 +159,11 @@
         .theme-accent-text { color: var(--accent-text); }
         .theme-accent-border { border-color: var(--accent); }
         .theme-logo { background: var(--gradient-logo); }
-        
-        /* Contraste oscuro en texto cuando el fondo accent es dorado en Azul Noche */
+
         [data-theme="midnight"] .theme-accent-bg {
             color: #0B132B;
         }
 
-        /* Ocultar barras de scroll horizontales manteniendo funcionalidad */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -171,7 +172,6 @@
             scrollbar-width: none;
         }
 
-        /* Transiciones suaves para modales y tarjetas */
         .modal-enter {
             animation: modalFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
@@ -183,10 +183,12 @@
 </head>
 <body class="min-h-screen pb-28">
 
-    <!-- ENCABEZADO STICKY & RESUMEN DE PRESUPUESTO -->
+    <!-- ===================================================================== -->
+    <!-- ENCABEZADO STICKY, RESUMEN DE PRESUPUESTO Y NAVEGACIÓN               -->
+    <!-- ===================================================================== -->
     <header class="sticky top-0 z-30 theme-header backdrop-blur-md border-b">
         <div class="max-w-3xl mx-auto px-4 pt-3 pb-3">
-            <!-- Fila Superior: Logo, Selector de Tema, Ojito Privacidad y Ajustes -->
+            <!-- Fila Superior: Marca, Skin, Ojito Privacidad y Ajustes -->
             <div class="flex items-center justify-between mb-3">
                 <div class="flex items-center gap-2.5">
                     <div class="w-10 h-10 rounded-2xl theme-logo flex items-center justify-center text-white text-xl shadow-sm">
@@ -197,15 +199,15 @@
                         <p class="text-xs theme-muted font-medium">Tu magia bien organizada</p>
                     </div>
                 </div>
-                
+
                 <div class="flex items-center gap-1.5 sm:gap-2">
-                    <!-- Botón Selector Rápido de Skin / Tema -->
+                    <!-- Selector rápido de tema visual -->
                     <button onclick="cycleTheme()" id="btn-theme-cycle" class="px-2.5 py-2 rounded-2xl theme-card border theme-text hover:opacity-90 shadow-xs transition active:scale-95 flex items-center gap-1.5 text-xs font-bold" title="Cambiar estilo visual">
                         <span id="current-theme-emoji">🌿</span>
                         <span id="current-theme-label" class="hidden sm:inline">Nórdico</span>
                     </button>
 
-                    <!-- Botón Ojito (Ocultar/Mostrar Precios) -->
+                    <!-- Botón Ojito: Ocultar / Mostrar precios -->
                     <button onclick="toggleHidePrices()" id="btn-toggle-prices" class="p-2.5 rounded-2xl theme-card border theme-muted hover:opacity-90 shadow-xs transition active:scale-95" title="Ocultar o mostrar precios">
                         <i id="eye-icon" data-lucide="eye" class="w-5 h-5"></i>
                     </button>
@@ -217,18 +219,18 @@
                 </div>
             </div>
 
-            <!-- Panel Resumen Compacto: Progreso y Presupuesto -->
+            <!-- Panel de Presupuesto Global y Progreso -->
             <div class="theme-card rounded-2xl p-3.5 border shadow-soft">
                 <div class="grid grid-cols-3 gap-2 divide-x theme-border text-center">
                     <div class="px-1">
                         <span class="block text-[11px] font-semibold uppercase tracking-wider theme-faint">Regalos</span>
                         <span id="stat-count" class="font-display font-bold text-base sm:text-lg theme-text">0/0</span>
-                        <span class="block text-[10px] text-emerald-500 font-medium" id="stat-count-sub">comprados</span>
+                        <span class="block text-[10px] text-emerald-500 font-medium">comprados</span>
                     </div>
                     <div class="px-1">
                         <span class="block text-[11px] font-semibold uppercase tracking-wider theme-faint">Gastado</span>
                         <span id="stat-spent" class="font-display font-bold text-base sm:text-lg theme-accent-text">0 €</span>
-                        <span class="block text-[10px] theme-faint font-medium" id="stat-total-est">de 0 € total</span>
+                        <span class="block text-[10px] theme-faint font-medium" id="stat-total-est">de 0 € est.</span>
                     </div>
                     <div class="px-1 cursor-pointer group" onclick="editGlobalBudget()" title="Toca para editar tu presupuesto límite">
                         <span class="block text-[11px] font-semibold uppercase tracking-wider theme-faint flex items-center justify-center gap-1">
@@ -238,7 +240,7 @@
                         <span class="block text-[10px] font-medium" id="stat-remaining">quedan 450 €</span>
                     </div>
                 </div>
-                
+
                 <!-- Barra de progreso visual -->
                 <div class="mt-2.5 w-full theme-subtle h-2 rounded-full overflow-hidden flex">
                     <div id="progress-bought" class="bg-emerald-500 h-full transition-all duration-500" style="width: 0%"></div>
@@ -262,7 +264,7 @@
         </div>
     </header>
 
-    <!-- BANNER DATOS DE EJEMPLO (Si están activos) -->
+    <!-- BANNER DE DATOS DE EJEMPLO -->
     <div id="demo-banner" class="hidden max-w-3xl mx-auto px-4 mt-3">
         <div class="theme-accent-soft border theme-border rounded-2xl p-3 flex items-center justify-between gap-3">
             <div class="flex items-center gap-2.5">
@@ -277,7 +279,7 @@
         </div>
     </div>
 
-    <!-- BARRA DE BÚSQUEDA Y FILTROS RÁPIDOS -->
+    <!-- BARRA DE BÚSQUEDA, CHIPS DE FILTRO Y CONTROL DE BLOQUES COMPLETADOS -->
     <section class="max-w-3xl mx-auto px-4 mt-3">
         <div class="relative">
             <i data-lucide="search" class="w-4 h-4 theme-faint absolute left-3.5 top-1/2 -translate-y-1/2"></i>
@@ -286,17 +288,19 @@
                 <i data-lucide="x" class="w-4 h-4"></i>
             </button>
         </div>
-        
-        <!-- Chips de filtro contextual -->
-        <div id="filter-chips" class="flex gap-2 overflow-x-auto no-scrollbar py-2.5"></div>
+
+        <div class="flex items-center justify-between gap-2 mt-1">
+            <div id="filter-chips" class="flex gap-2 overflow-x-auto no-scrollbar py-2 flex-1"></div>
+            <button id="btn-toggle-completed-blocks" onclick="toggleAllCompletedBlocks()" class="hidden shrink-0 text-[11px] font-bold theme-card border theme-muted px-3 py-1.5 rounded-full transition active:scale-95 flex items-center gap-1" title="Plegar o desplegar bloques ya comprados">
+                <span id="completed-blocks-label">✓ Plegar listos</span>
+            </button>
+        </div>
     </section>
 
     <!-- CONTENIDO PRINCIPAL DINÁMICO -->
-    <main id="main-content" class="max-w-3xl mx-auto px-4 space-y-5 mt-1">
-        <!-- Renderizado por JS -->
-    </main>
+    <main id="main-content" class="max-w-3xl mx-auto px-4 space-y-5 mt-1"></main>
 
-    <!-- BOTÓN FLOTANTE AÑADIR REGALO (+) -->
+    <!-- BOTÓN FLOTANTE AÑADIR REGALO -->
     <button onclick="openGiftModal()" class="fixed bottom-6 right-6 z-40 theme-accent-bg rounded-full px-5 py-4 shadow-float flex items-center gap-2 font-display font-bold text-sm sm:text-base transition-transform active:scale-95">
         <i data-lucide="plus" class="w-6 h-6 stroke-[2.5]"></i>
         <span>Nuevo Regalo</span>
@@ -317,23 +321,20 @@
             <form id="gift-form" onsubmit="saveGift(event)" class="p-5 space-y-4">
                 <input type="hidden" id="gift-id">
 
-                <!-- Nombre del regalo -->
                 <div>
                     <label class="block text-xs font-bold uppercase tracking-wider theme-muted mb-1.5">¿Qué regalo es? *</label>
                     <input type="text" id="gift-name" required placeholder="Ej. Lego Star Wars, Bufanda de lana, Libro..." class="w-full theme-subtle border theme-border rounded-2xl px-4 py-3 text-sm font-medium theme-text focus:outline-none">
                 </div>
 
-                <!-- Destinatario / Persona con chips persistentes y botón + Añadir -->
+                <!-- Destinatario con chips persistentes y botón + Añadir -->
                 <div>
                     <div class="flex items-center justify-between mb-1.5">
                         <label class="block text-xs font-bold uppercase tracking-wider theme-muted">¿Para quién es? *</label>
-                        <span class="text-[11px] theme-faint">Toca o escribe un nombre nuevo</span>
+                        <span class="text-[11px] theme-faint">Toca un chip o añade uno nuevo</span>
                     </div>
-                    
-                    <!-- Chips de personas sugeridas + guardadas -->
+
                     <div id="person-quick-pills" class="flex flex-wrap gap-1.5 mb-2.5"></div>
-                    
-                    <!-- Input con botón + Añadir explícito para guardar inmediatamente como opción -->
+
                     <div class="flex gap-2">
                         <div class="relative flex-1">
                             <i data-lucide="user" class="w-4 h-4 theme-faint absolute left-3.5 top-1/2 -translate-y-1/2"></i>
@@ -352,8 +353,7 @@
                         <label class="block text-xs font-bold uppercase tracking-wider theme-muted">¿Quién lo trae / Ocasión? *</label>
                         <button type="button" onclick="toggleQuickOccasionCreator()" class="text-xs font-bold theme-accent-text hover:underline">+ Nueva ocasión</button>
                     </div>
-                    
-                    <!-- Mini creador rápido de ocasión inline -->
+
                     <div id="quick-occasion-box" class="hidden theme-accent-soft border theme-border rounded-2xl p-3 mb-2.5 space-y-2">
                         <div class="flex gap-2">
                             <input type="text" id="new-occ-emoji" value="🎂" maxlength="4" class="w-14 text-center theme-card border theme-border rounded-xl py-1.5 text-lg theme-text" placeholder="🎉">
@@ -389,13 +389,12 @@
                     </div>
                 </div>
 
-                <!-- Notas / Tienda / Enlace -->
+                <!-- Notas -->
                 <div>
                     <label class="block text-xs font-bold uppercase tracking-wider theme-muted mb-1.5">Notas, Tienda o Enlace</label>
                     <textarea id="gift-notes" rows="2" placeholder="Ej. Talla M, comprado en Abacus, esconder en el armario..." class="w-full theme-subtle border theme-border rounded-2xl px-4 py-2.5 text-sm theme-text focus:outline-none"></textarea>
                 </div>
 
-                <!-- Botones de acción -->
                 <div class="pt-2 flex items-center gap-2.5">
                     <button type="button" id="btn-delete-gift" onclick="deleteCurrentGift()" class="hidden p-3.5 rounded-2xl bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 transition" title="Eliminar regalo">
                         <i data-lucide="trash-2" class="w-5 h-5"></i>
@@ -409,7 +408,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- MODAL 2: AJUSTES, ESTILO VISUAL, DESTINATARIOS, NOMBRE Y BACKUP JSON  -->
+    <!-- MODAL 2: AJUSTES, TEMAS, NOMBRE, DESTINATARIOS, OCASIONES Y BACKUP   -->
     <!-- ===================================================================== -->
     <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div class="theme-card w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[90vh] overflow-y-auto modal-enter border">
@@ -421,46 +420,46 @@
             </div>
 
             <div class="p-5 space-y-6">
-                <!-- Selector de Tema / Skin Visual (5 temas) -->
+                <!-- 5 Temas Visuales -->
                 <div>
                     <h3 class="text-xs font-bold uppercase tracking-wider theme-faint mb-2.5">Estilo Visual (Skin)</h3>
                     <div id="theme-cards-grid" class="grid grid-cols-2 gap-2.5"></div>
                 </div>
 
-                <!-- Personalizar Nombre de la App -->
+                <!-- Nombre Personalizado de la App -->
                 <div>
                     <h3 class="text-xs font-bold uppercase tracking-wider theme-faint mb-2">Nombre de tu App</h3>
                     <div class="flex flex-wrap gap-1.5 mb-2">
                         <button type="button" onclick="setBrandName('La Saca')" class="text-xs font-semibold theme-pill px-2.5 py-1 rounded-lg">La Saca</button>
-                        <button type="button" onclick="setBrandName('RegalApp')" class="text-xs font-semibold theme-pill px-2.5 py-1 rounded-lg">RegalApp</button>
                         <button type="button" onclick="setBrandName('Tió & Co.')" class="text-xs font-semibold theme-pill px-2.5 py-1 rounded-lg">Tió & Co.</button>
+                        <button type="button" onclick="setBrandName('Cofre de Ilusiones')" class="text-xs font-semibold theme-pill px-2.5 py-1 rounded-lg">Cofre de Ilusiones</button>
                         <button type="button" onclick="setBrandName('Regalario')" class="text-xs font-semibold theme-pill px-2.5 py-1 rounded-lg">Regalario</button>
                         <button type="button" onclick="setBrandName('El Altillo')" class="text-xs font-semibold theme-pill px-2.5 py-1 rounded-lg">El Altillo</button>
                     </div>
                     <div class="flex gap-2">
                         <input type="text" id="settings-brand-input" placeholder="Nombre personalizado..." class="flex-1 theme-subtle border theme-border rounded-2xl px-3.5 py-2 text-sm font-bold theme-text">
-                        <button onclick="saveBrandFromInput()" class="theme-accent-bg font-bold text-xs px-4 py-2 rounded-2xl">Aplicar</button>
+                        <button type="button" onclick="saveBrandFromInput()" class="theme-accent-bg font-bold text-xs px-4 py-2 rounded-2xl">Aplicar</button>
                     </div>
                 </div>
 
                 <!-- Presupuesto Global -->
                 <div>
-                    <h3 class="text-xs font-bold uppercase tracking-wider theme-faint mb-2">Presupuesto Límite Total</h3>
+                    <h3 class="text-xs font-bold uppercase tracking-wider theme-faint mb-2">Presupuesto Límite Global</h3>
                     <div class="flex gap-2">
                         <div class="relative flex-1">
                             <input type="number" id="settings-budget-input" class="w-full theme-subtle border theme-border rounded-2xl pl-4 pr-8 py-2.5 text-sm font-bold theme-text">
                             <span class="absolute right-3.5 top-1/2 -translate-y-1/2 theme-faint font-bold">€</span>
                         </div>
-                        <button onclick="saveBudgetFromSettings()" class="theme-accent-bg font-bold text-sm px-5 py-2.5 rounded-2xl transition">
+                        <button type="button" onclick="saveBudgetFromSettings()" class="theme-accent-bg font-bold text-sm px-5 py-2.5 rounded-2xl transition">
                             Actualizar
                         </button>
                     </div>
                 </div>
 
-                <!-- Gestionar Destinatarios / Personas Rápidas -->
+                <!-- Destinatarios Persistentes -->
                 <div>
                     <div class="flex items-center justify-between mb-2">
-                        <h3 class="text-xs font-bold uppercase tracking-wider theme-faint">Destinatarios (Opciones Rápidas)</h3>
+                        <h3 class="text-xs font-bold uppercase tracking-wider theme-faint">Destinatarios (Chips Rápidos)</h3>
                         <button type="button" onclick="restoreDefaultPeople()" class="text-[11px] font-bold theme-accent-text hover:underline">Restaurar sugeridos</button>
                     </div>
                     <div id="settings-people-list" class="flex flex-wrap gap-2 mb-2.5"></div>
@@ -470,30 +469,30 @@
                     </div>
                 </div>
 
-                <!-- Gestionar Ocasiones / Fechas -->
+                <!-- Ocasiones -->
                 <div>
                     <h3 class="text-xs font-bold uppercase tracking-wider theme-faint mb-2">Ocasiones y Fechas Especiales</h3>
                     <div id="settings-occasions-list" class="space-y-2 mb-3"></div>
-                    
+
                     <div class="theme-subtle p-3 rounded-2xl border theme-border space-y-2">
-                        <p class="text-xs font-bold theme-text">Añadir fecha o personaje:</p>
+                        <p class="text-xs font-bold theme-text">Añadir nueva ocasión:</p>
                         <div class="flex gap-2">
                             <input type="text" id="set-occ-emoji" value="🎂" maxlength="4" class="w-12 text-center theme-card border theme-border rounded-xl py-2 text-base theme-text">
                             <input type="text" id="set-occ-name" placeholder="Ej. Cumpleaños Mamá" class="flex-1 theme-card border theme-border rounded-xl px-3 py-2 text-sm theme-text">
                             <input type="text" id="set-occ-date" placeholder="Ej. 15 May" class="w-24 theme-card border theme-border rounded-xl px-3 py-2 text-sm theme-text">
                         </div>
-                        <button onclick="addOccasionFromSettings()" class="w-full theme-accent-bg font-bold text-xs py-2.5 rounded-xl transition">
+                        <button type="button" onclick="addOccasionFromSettings()" class="w-full theme-accent-bg font-bold text-xs py-2.5 rounded-xl transition">
                             + Añadir Ocasión
                         </button>
                     </div>
                 </div>
 
-                <!-- Copia de Seguridad (JSON) -->
+                <!-- Copia de Seguridad JSON -->
                 <div class="border-t theme-border pt-5">
                     <h3 class="text-xs font-bold uppercase tracking-wider theme-faint mb-2">Copia de Seguridad y Datos</h3>
-                    <p class="text-xs theme-muted mb-3">Tus datos se guardan automáticamente en este navegador. Puedes exportar un archivo para pasarlos a otro móvil o guardar respaldo.</p>
+                    <p class="text-xs theme-muted mb-3">Tus datos se guardan automáticamente en este dispositivo. Exporta o importa un archivo JSON cuando quieras.</p>
                     <div class="grid grid-cols-2 gap-2.5">
-                        <button onclick="exportDataJSON()" class="flex items-center justify-center gap-2 theme-subtle theme-text font-bold text-xs py-3 px-4 rounded-2xl transition">
+                        <button type="button" onclick="exportDataJSON()" class="flex items-center justify-center gap-2 theme-subtle theme-text font-bold text-xs py-3 px-4 rounded-2xl transition">
                             <i data-lucide="download" class="w-4 h-4"></i> Exportar JSON
                         </button>
                         <label class="flex items-center justify-center gap-2 theme-subtle theme-text font-bold text-xs py-3 px-4 rounded-2xl transition cursor-pointer">
@@ -501,12 +500,12 @@
                             <input type="file" id="import-json-input" accept=".json" onchange="importDataJSON(event)" class="hidden">
                         </label>
                     </div>
-                    
+
                     <div class="mt-3 flex gap-2">
-                        <button onclick="loadDemoData(true)" class="flex-1 text-xs font-semibold theme-muted hover:underline py-2">
+                        <button type="button" onclick="loadDemoData(true)" class="flex-1 text-xs font-semibold theme-muted hover:underline py-2">
                             Restaurar ejemplos iniciales
                         </button>
-                        <button onclick="clearDemoData()" class="flex-1 text-xs font-semibold text-rose-500 hover:underline py-2">
+                        <button type="button" onclick="clearDemoData()" class="flex-1 text-xs font-semibold text-rose-500 hover:underline py-2">
                             Borrar todos los regalos
                         </button>
                     </div>
@@ -515,7 +514,7 @@
         </div>
     </div>
 
-    <!-- MODAL DE CONFIRMACIÓN PERSONALIZADO -->
+    <!-- MODAL DE CONFIRMACIÓN -->
     <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="theme-card w-full max-w-sm rounded-3xl p-6 shadow-2xl modal-enter text-center border">
             <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-500 flex items-center justify-center mx-auto mb-3 text-2xl">
@@ -524,17 +523,17 @@
             <h3 id="confirm-title" class="font-display font-bold text-lg theme-text mb-1">¿Estás seguro?</h3>
             <p id="confirm-msg" class="text-sm theme-muted mb-5">Esta acción no se puede deshacer.</p>
             <div class="flex gap-2.5">
-                <button onclick="closeConfirmModal()" class="flex-1 py-2.5 px-4 rounded-2xl theme-subtle theme-text font-bold text-sm transition">
+                <button type="button" onclick="closeConfirmModal()" class="flex-1 py-2.5 px-4 rounded-2xl theme-subtle theme-text font-bold text-sm transition">
                     Cancelar
                 </button>
-                <button id="confirm-ok-btn" class="flex-1 py-2.5 px-4 rounded-2xl bg-rose-600 text-white font-bold text-sm hover:bg-rose-700 transition">
+                <button type="button" id="confirm-ok-btn" class="flex-1 py-2.5 px-4 rounded-2xl bg-rose-600 text-white font-bold text-sm hover:bg-rose-700 transition">
                     Sí, continuar
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- TOAST DE NOTIFICACIÓN RÁPIDA -->
+    <!-- TOAST DE NOTIFICACIÓN -->
     <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
         <div class="bg-stone-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 border border-white/10">
             <span id="toast-icon">✨</span>
@@ -543,9 +542,9 @@
     </div>
 
     <script>
-        // =========================================================================
-        // ESTADO GLOBAL, 5 TEMAS Y CONFIGURACIÓN DE DATOS
-        // =========================================================================
+        // =====================================================================
+        // CONSTANTES Y ESTADO DE LA APLICACIÓN
+        // =====================================================================
         const STORAGE_KEY = 'lasaca_data_v3';
 
         const THEMES = [
@@ -566,21 +565,21 @@
         };
 
         const DEFAULT_OCCASIONS = [
-            { id: 'occ_tio',   name: 'Caga Tió',    date: '24 Dic', emoji: '🪵' },
-            { id: 'occ_noel',  name: 'Papá Noel',   date: '25 Dic', emoji: '🎅' },
-            { id: 'occ_reyes', name: 'Reyes Magos', date: '6 Ene',  emoji: '👑' },
-            { id: 'occ_cumple',name: 'Cumpleaños',  date: 'Varios', emoji: '🎂' }
+            { id: 'occ_tio',    name: 'Caga Tió',    date: '24 Dic', emoji: '🪵' },
+            { id: 'occ_noel',   name: 'Papá Noel',   date: '25 Dic', emoji: '🎅' },
+            { id: 'occ_reyes',  name: 'Reyes Magos', date: '6 Ene',  emoji: '👑' },
+            { id: 'occ_cumple', name: 'Cumpleaños',  date: 'Varios', emoji: '🎂' }
         ];
 
         const DEMO_GIFTS = [
             { id: 'g1', name: 'Cuento "El Monstruo de Colores" Pop-Up', person: 'Pol', occasionId: 'occ_tio', price: 22.50, status: 'wrapped', notes: 'Comprado en Abacus. Escondido en el altillo.' },
             { id: 'g2', name: 'Pijama polar de dinosaurios', person: 'Marc', occasionId: 'occ_tio', price: 18.00, status: 'bought', notes: 'Talla 3-4 años.' },
             { id: 'g3', name: 'Turrón de yema tostada artesano', person: 'Abuelos', occasionId: 'occ_tio', price: 14.90, status: 'idea', notes: 'Encargar en la pastelería del barrio.' },
-            { id: 'g4', name: 'Tren de madera magnético con vías', person: 'Pol', occasionId: 'occ_noel', price: 45.00, status: 'bought', notes: 'Amazon Prime, llega el martes.' },
-            { id: 'g5', name: 'Cafetera Italiana Bialetti 6 tazas', person: 'Mamá', occasionId: 'occ_noel', price: 34.95, status: 'wrapped', notes: 'Color rojo clásico.' },
+            { id: 'g4', name: 'Tren de madera magnético con vías', person: 'Pol', occasionId: 'occ_noel', price: 45.00, status: 'bought', notes: 'Llega esta semana.' },
+            { id: 'g5', name: 'Cafetera italiana clásica', person: 'Mamá', occasionId: 'occ_noel', price: 34.95, status: 'wrapped', notes: 'Acero inoxidable.' },
             { id: 'g6', name: 'Bicicleta sin pedales', person: 'Marc', occasionId: 'occ_reyes', price: 69.00, status: 'bought', notes: 'Falta comprar el casco a juego.' },
-            { id: 'g7', name: 'Zapatillas Trail Running', person: 'Papá', occasionId: 'occ_reyes', price: 89.90, status: 'idea', notes: 'Número 43, mirar oferta en Decathlon.' },
-            { id: 'g8', name: 'Kit de pintura con acuarelas', person: 'Pol', occasionId: 'occ_cumple', price: 24.00, status: 'idea', notes: 'Para su cumple en febrero.' }
+            { id: 'g7', name: 'Zapatillas Trail Running', person: 'Papá', occasionId: 'occ_reyes', price: 89.90, status: 'idea', notes: 'Número 43.' },
+            { id: 'g8', name: 'Kit de pintura con acuarelas', person: 'Pol', occasionId: 'occ_cumple', price: 24.00, status: 'idea', notes: 'Para su cumpleaños.' }
         ];
 
         let state = {
@@ -596,35 +595,35 @@
 
         let currentTab = 'occasions';
         let activeFilter = 'ALL';
+        // Almacena overrides manuales de plegado por clave de bloque ("auto" si no está forzado)
+        let blockCollapseOverrides = {};
         let confirmCallback = null;
 
-        // =========================================================================
+        // =====================================================================
         // INICIALIZACIÓN Y PERSISTENCIA
-        // =========================================================================
+        // =====================================================================
         function initApp() {
             const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('regalapp_data_v2') || localStorage.getItem('regalapp_data_v1');
             if (saved) {
                 try {
                     const parsed = JSON.parse(saved);
                     state.brandName = parsed.brandName || 'La Saca';
-                    // Migrar tema antiguo 'lavender' si existiera al tema 'nordic'
-                    const validTheme = THEMES.some(t => t.id === parsed.theme) ? parsed.theme : 'nordic';
-                    state.theme = validTheme;
+                    state.theme = THEMES.some(t => t.id === parsed.theme) ? parsed.theme : 'nordic';
                     state.hidePrices = Boolean(parsed.hidePrices);
                     state.budget = parsed.budget ?? 450;
-                    state.occasions = parsed.occasions && parsed.occasions.length ? parsed.occasions : [...DEFAULT_OCCASIONS];
+                    state.occasions = Array.isArray(parsed.occasions) && parsed.occasions.length ? parsed.occasions : [...DEFAULT_OCCASIONS];
                     state.gifts = Array.isArray(parsed.gifts) ? parsed.gifts : [];
                     state.isDemo = Boolean(parsed.isDemo);
 
-                    // Combinar lista persistente de personas con las existentes en regalos
                     const savedPeople = Array.isArray(parsed.people) && parsed.people.length ? parsed.people : [...DEFAULT_PEOPLE];
                     state.people = mergeUniquePeople(savedPeople, state.gifts.map(g => g.person));
-                } catch (e) {
+                } catch (err) {
                     loadDemoData(false);
                 }
             } else {
                 loadDemoData(false);
             }
+
             applyTheme(state.theme, false);
             applyBrandName();
             renderApp();
@@ -634,9 +633,9 @@
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         }
 
-        // =========================================================================
-        // GESTIÓN PERSISTENTE DE DESTINATARIOS / PERSONAS
-        // =========================================================================
+        // =====================================================================
+        // DESTINATARIOS PERSISTENTES
+        // =====================================================================
         function mergeUniquePeople(baseList, extraList = []) {
             const map = new Map();
             [...baseList, ...extraList].forEach(name => {
@@ -663,20 +662,18 @@
         }
 
         function getAllAvailablePeople() {
-            // Siempre devuelve al menos los sugeridos si la lista estuviera vacía, más los guardados y los de regalos
             const combined = mergeUniquePeople(state.people, state.gifts.map(g => g.person));
             return combined.length > 0 ? combined : [...DEFAULT_PEOPLE];
         }
 
-        // =========================================================================
-        // GESTIÓN DE TEMAS (5 SKINS), NOMBRE Y PRIVACIDAD (OJITO)
-        // =========================================================================
+        // =====================================================================
+        // TEMAS VISUALES, NOMBRE Y PRIVACIDAD (OJITO)
+        // =====================================================================
         function applyTheme(themeId, notify = true) {
             const themeObj = THEMES.find(t => t.id === themeId) || THEMES[0];
             state.theme = themeObj.id;
             document.documentElement.setAttribute('data-theme', themeObj.id);
-            
-            // Actualizar meta theme-color dinámicamente para la barra del navegador móvil
+
             const metaTheme = document.getElementById('meta-theme-color');
             if (metaTheme) metaTheme.setAttribute('content', themeObj.themeColor);
 
@@ -710,7 +707,7 @@
         }
 
         function setBrandName(name) {
-            state.brandName = name.trim() || 'La Saca';
+            state.brandName = String(name || '').trim() || 'La Saca';
             document.getElementById('settings-brand-input').value = state.brandName;
             applyBrandName();
             saveState();
@@ -728,6 +725,7 @@
             state.occasions = JSON.parse(JSON.stringify(DEFAULT_OCCASIONS));
             state.gifts = JSON.parse(JSON.stringify(DEMO_GIFTS));
             state.isDemo = true;
+            blockCollapseOverrides = {};
             saveState();
             activeFilter = 'ALL';
             renderApp();
@@ -744,6 +742,7 @@
                 () => {
                     state.gifts = [];
                     state.isDemo = false;
+                    blockCollapseOverrides = {};
                     saveState();
                     closeSettingsModal();
                     renderApp();
@@ -752,9 +751,111 @@
             );
         }
 
-        // =========================================================================
+        // =====================================================================
+        // PLEGADO INTELIGENTE POR BLOQUE (AUTO-PLEGADO SI TODO ESTÁ COMPRADO)
+        // =====================================================================
+        function isBlockCompleted(blockGifts) {
+            if (!Array.isArray(blockGifts) || blockGifts.length === 0) return false;
+            // Se considera completado cuando no queda ninguna "idea" por comprar
+            return blockGifts.every(g => g.status === 'bought' || g.status === 'wrapped' || g.status === 'delivered');
+        }
+
+        function isBlockCollapsed(blockKey, blockGifts) {
+            if (Object.prototype.hasOwnProperty.call(blockCollapseOverrides, blockKey)) {
+                return Boolean(blockCollapseOverrides[blockKey]);
+            }
+            return isBlockCompleted(blockGifts);
+        }
+
+        function toggleBlockCollapse(blockKey, autoCompletedState) {
+            const currentlyCollapsed = isBlockCollapsed(blockKey, autoCompletedState ? [{ status: 'bought' }] : [{ status: 'idea' }]);
+            blockCollapseOverrides[blockKey] = !currentlyCollapsed;
+            renderApp();
+        }
+
+        function getVisibleCompletedBlockKeys() {
+            const keys = [];
+            const searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
+            const filteredGifts = state.gifts.filter(g => {
+                if (!searchQuery) return true;
+                const occ = state.occasions.find(o => o.id === g.occasionId);
+                const occName = occ ? occ.name.toLowerCase() : '';
+                return (
+                    g.name.toLowerCase().includes(searchQuery) ||
+                    g.person.toLowerCase().includes(searchQuery) ||
+                    (g.notes && g.notes.toLowerCase().includes(searchQuery)) ||
+                    occName.includes(searchQuery)
+                );
+            });
+
+            if (currentTab === 'occasions') {
+                const occasionsToShow = activeFilter === 'ALL'
+                    ? state.occasions
+                    : state.occasions.filter(o => o.id === activeFilter);
+
+                occasionsToShow.forEach(occ => {
+                    const occGifts = filteredGifts.filter(g => g.occasionId === occ.id);
+                    const byPerson = groupGiftsByPerson(occGifts);
+                    Object.entries(byPerson).forEach(([personName, pGifts]) => {
+                        if (isBlockCompleted(pGifts)) {
+                            keys.push(`occ_${occ.id}__person_${personName}`);
+                        }
+                    });
+                });
+            } else if (currentTab === 'people') {
+                const groups = groupGiftsByPerson(filteredGifts);
+                let peopleNames = Object.keys(groups).sort();
+                if (activeFilter !== 'ALL') {
+                    peopleNames = peopleNames.filter(p => p === activeFilter);
+                }
+                peopleNames.forEach(personName => {
+                    const pGifts = groups[personName] || [];
+                    const byOcc = groupGiftsByOccasion(pGifts);
+                    Object.entries(byOcc).forEach(([occId, oGifts]) => {
+                        if (isBlockCompleted(oGifts)) {
+                            keys.push(`person_${personName}__occ_${occId}`);
+                        }
+                    });
+                });
+            }
+            return keys;
+        }
+
+        function toggleAllCompletedBlocks() {
+            const completedKeys = getVisibleCompletedBlockKeys();
+            if (completedKeys.length === 0) return;
+
+            const anyExpanded = completedKeys.some(k => !isBlockCollapsed(k, [{ status: 'bought' }]));
+            completedKeys.forEach(k => {
+                blockCollapseOverrides[k] = anyExpanded;
+            });
+            renderApp();
+            showToast(anyExpanded ? '📁' : '📂', anyExpanded ? 'Bloques completados plegados' : 'Bloques completados desplegados');
+        }
+
+        function groupGiftsByPerson(gifts) {
+            const groups = {};
+            gifts.forEach(g => {
+                const key = (g.person || 'Sin nombre').trim();
+                if (!groups[key]) groups[key] = [];
+                groups[key].push(g);
+            });
+            return groups;
+        }
+
+        function groupGiftsByOccasion(gifts) {
+            const groups = {};
+            gifts.forEach(g => {
+                const key = g.occasionId || 'other';
+                if (!groups[key]) groups[key] = [];
+                groups[key].push(g);
+            });
+            return groups;
+        }
+
+        // =====================================================================
         // RENDERIZADO PRINCIPAL Y VISTAS
-        // =========================================================================
+        // =====================================================================
         function renderApp() {
             updateEyeButtonUI();
             updateStats();
@@ -763,10 +864,10 @@
 
             const main = document.getElementById('main-content');
             const searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
-            
+
             document.getElementById('clear-search').classList.toggle('hidden', searchQuery === '');
 
-            let filteredGifts = state.gifts.filter(g => {
+            const filteredGifts = state.gifts.filter(g => {
                 if (!searchQuery) return true;
                 const occ = state.occasions.find(o => o.id === g.occasionId);
                 const occName = occ ? occ.name.toLowerCase() : '';
@@ -786,7 +887,25 @@
                 renderShoppingList(main, filteredGifts);
             }
 
+            updateCompletedBlocksToggleButton();
             lucide.createIcons();
+        }
+
+        function updateCompletedBlocksToggleButton() {
+            const btn = document.getElementById('btn-toggle-completed-blocks');
+            const label = document.getElementById('completed-blocks-label');
+            if (currentTab === 'shopping') {
+                btn.classList.add('hidden');
+                return;
+            }
+            const completedKeys = getVisibleCompletedBlockKeys();
+            if (completedKeys.length === 0) {
+                btn.classList.add('hidden');
+                return;
+            }
+            btn.classList.remove('hidden');
+            const anyExpanded = completedKeys.some(k => !isBlockCollapsed(k, [{ status: 'bought' }]));
+            label.textContent = anyExpanded ? `✓ Plegar listos (${completedKeys.length})` : `📂 Abrir listos (${completedKeys.length})`;
         }
 
         function updateEyeButtonUI() {
@@ -801,7 +920,6 @@
             }
         }
 
-        // Actualizar Resumen Superior y Barra de Presupuesto
         function updateStats() {
             const totalGifts = state.gifts.length;
             const boughtOrMore = state.gifts.filter(g => ['bought', 'wrapped', 'delivered'].includes(g.status));
@@ -812,7 +930,7 @@
             const remaining = state.budget - spentAmount;
 
             document.getElementById('stat-count').textContent = `${boughtOrMore.length}/${totalGifts}`;
-            
+
             if (state.hidePrices) {
                 document.getElementById('stat-spent').textContent = '••• €';
                 document.getElementById('stat-total-est').textContent = 'oculto';
@@ -835,7 +953,6 @@
                 }
             }
 
-            // Badge en pestaña Pendientes
             const badge = document.getElementById('badge-pending');
             if (pendingCount > 0) {
                 badge.textContent = pendingCount;
@@ -844,7 +961,6 @@
                 badge.classList.add('hidden');
             }
 
-            // Barra de progreso
             const budgetBase = Math.max(state.budget, totalEstimated, 1);
             const boughtPct = Math.min(100, (spentAmount / budgetBase) * 100);
             const ideaAmount = Math.max(0, totalEstimated - spentAmount);
@@ -859,7 +975,6 @@
             banner.classList.toggle('hidden', !state.isDemo || state.gifts.length === 0);
         }
 
-        // Chips de filtro horizontal según pestaña
         function renderFilterChips() {
             const container = document.getElementById('filter-chips');
             let chips = [{ id: 'ALL', label: 'Todos' }];
@@ -888,10 +1003,10 @@
             container.innerHTML = chips.map(chip => {
                 const isActive = activeFilter === chip.id;
                 return `
-                    <button onclick="setFilter('${chip.id.replace(/'/g, "\\'")}')" 
+                    <button onclick="setFilter('${chip.id.replace(/'/g, "\\'")}')"
                         class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all border ${
-                            isActive 
-                            ? 'theme-accent-bg border-transparent shadow-xs' 
+                            isActive
+                            ? 'theme-accent-bg border-transparent shadow-xs'
                             : 'theme-card theme-muted hover:opacity-90'
                         }">
                         ${chip.label}
@@ -900,10 +1015,12 @@
             }).join('');
         }
 
-        // VISTA 1: AGRUPADO POR OCASIÓN / FECHA
+        // =====================================================================
+        // VISTA 1: POR OCASIÓN -> AGRUPADO POR PERSONA + PLEGADO POR BLOQUE
+        // =====================================================================
         function renderByOccasion(container, gifts) {
-            const occasionsToShow = activeFilter === 'ALL' 
-                ? state.occasions 
+            const occasionsToShow = activeFilter === 'ALL'
+                ? state.occasions
                 : state.occasions.filter(o => o.id === activeFilter);
 
             if (state.gifts.length === 0) {
@@ -925,6 +1042,66 @@
                 const readyCount = occGifts.filter(g => g.status !== 'idea').length;
                 const priceSummary = state.hidePrices ? '' : ` · ${formatMoney(totalOcc)}`;
 
+                const byPerson = groupGiftsByPerson(occGifts);
+                const personNames = Object.keys(byPerson).sort();
+
+                const personBlocksHtml = personNames.map(personName => {
+                    const pGifts = byPerson[personName];
+                    const blockKey = `occ_${occ.id}__person_${personName}`;
+                    const completed = isBlockCompleted(pGifts);
+                    const collapsed = isBlockCollapsed(blockKey, pGifts);
+                    const subtotal = pGifts.reduce((s, g) => s + (Number(g.price) || 0), 0);
+                    const pReady = pGifts.filter(g => g.status !== 'idea').length;
+                    const subText = state.hidePrices ? '' : ` · ${formatMoney(subtotal)}`;
+                    const safePersonArg = escapeHtml(personName).replace(/'/g, "\\'");
+
+                    return `
+                        <div class="border-b theme-border last:border-b-0">
+                            <!-- Cabecera de bloque de persona dentro de la ocasión -->
+                            <div onclick="toggleBlockCollapse('${blockKey.replace(/'/g, "\\'")}', ${completed})"
+                                class="px-4 py-2.5 flex items-center justify-between gap-2 cursor-pointer select-none transition ${
+                                    completed ? 'bg-emerald-500/5 hover:bg-emerald-500/10' : 'hover:opacity-95'
+                                }">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <span class="theme-faint transition-transform duration-200 ${collapsed ? '-rotate-90' : ''}">
+                                        <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                                    </span>
+                                    <div class="w-7 h-7 rounded-full theme-accent-soft font-display font-extrabold text-xs flex items-center justify-center shrink-0">
+                                        ${escapeHtml(personName.charAt(0).toUpperCase())}
+                                    </div>
+                                    <div class="min-w-0">
+                                        <div class="flex items-center gap-1.5 flex-wrap">
+                                            <span class="font-display font-bold text-sm theme-text truncate">${escapeHtml(personName)}</span>
+                                            ${completed
+                                                ? `<span class="text-[10px] font-bold bg-emerald-500/15 text-emerald-600 px-2 py-0.5 rounded-full">✓ Todo comprado</span>`
+                                                : `<span class="text-[10px] font-semibold theme-pill px-2 py-0.5 rounded-full">${pReady}/${pGifts.length} listos</span>`
+                                            }
+                                        </div>
+                                        <p class="text-[11px] theme-muted">
+                                            ${pGifts.length} ${pGifts.length === 1 ? 'regalo' : 'regalos'}${subText}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-1 shrink-0" onclick="event.stopPropagation()">
+                                    <button type="button" onclick="openGiftModal(null, '${occ.id}', '${safePersonArg}')"
+                                        class="p-1.5 rounded-lg theme-subtle theme-muted hover:opacity-80 transition"
+                                        title="Añadir otro regalo para ${safePersonArg} en ${escapeHtml(occ.name)}">
+                                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Lista de regalos de esta persona en esta ocasión -->
+                            ${collapsed ? '' : `
+                                <div class="divide-y theme-border pl-4 sm:pl-6 pr-1 bg-black/[0.01]">
+                                    ${pGifts.map(g => renderGiftRow(g, 'none')).join('')}
+                                </div>
+                            `}
+                        </div>
+                    `;
+                }).join('');
+
                 html += `
                     <div class="theme-card rounded-3xl border shadow-soft overflow-hidden">
                         <div class="px-4 py-3.5 theme-subtle border-b theme-border flex items-center justify-between">
@@ -942,14 +1119,14 @@
                                     </p>
                                 </div>
                             </div>
-                            <button onclick="openGiftModal(null, '${occ.id}')" class="p-2 rounded-xl theme-accent-soft transition" title="Añadir regalo aquí">
+                            <button type="button" onclick="openGiftModal(null, '${occ.id}')" class="p-2 rounded-xl theme-accent-soft transition" title="Añadir regalo aquí">
                                 <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i>
                             </button>
                         </div>
 
-                        <div class="divide-y theme-border">
-                            ${occGifts.length > 0 
-                                ? occGifts.map(g => renderGiftRow(g, 'person')).join('')
+                        <div>
+                            ${occGifts.length > 0
+                                ? personBlocksHtml
                                 : `<div class="p-5 text-center text-xs theme-faint">Toca el botón <strong>+</strong> de arriba para añadir un regalo para ${escapeHtml(occ.name)}.</div>`
                             }
                         </div>
@@ -964,20 +1141,16 @@
             }
         }
 
-        // VISTA 2: AGRUPADO POR PERSONA / DESTINATARIO
+        // =====================================================================
+        // VISTA 2: POR PERSONA -> AGRUPADO POR OCASIÓN + PLEGADO POR BLOQUE
+        // =====================================================================
         function renderByPerson(container, gifts) {
             if (gifts.length === 0) {
                 container.innerHTML = renderEmptyState('No hay regalos para mostrar', 'Añade regalos o limpia los filtros de búsqueda.');
                 return;
             }
 
-            const groups = {};
-            gifts.forEach(g => {
-                const pName = g.person.trim();
-                if (!groups[pName]) groups[pName] = [];
-                groups[pName].push(g);
-            });
-
+            const groups = groupGiftsByPerson(gifts);
             let peopleNames = Object.keys(groups).sort();
             if (activeFilter !== 'ALL') {
                 peopleNames = peopleNames.filter(p => p === activeFilter);
@@ -989,6 +1162,49 @@
                 const boughtCount = pGifts.filter(g => g.status !== 'idea').length;
                 const initial = person.charAt(0).toUpperCase();
                 const priceSummary = state.hidePrices ? '' : ` · <strong class="theme-text">${formatMoney(totalPerson)}</strong>`;
+                const safePersonArg = escapeHtml(person).replace(/'/g, "\\'");
+
+                const byOcc = groupGiftsByOccasion(pGifts);
+                const occBlocksHtml = Object.entries(byOcc).map(([occId, oGifts]) => {
+                    const occ = state.occasions.find(o => o.id === occId) || { id: occId, name: 'Ocasión', emoji: '🎁', date: '' };
+                    const blockKey = `person_${person}__occ_${occId}`;
+                    const completed = isBlockCompleted(oGifts);
+                    const collapsed = isBlockCollapsed(blockKey, oGifts);
+                    const subOcc = oGifts.reduce((s, g) => s + (Number(g.price) || 0), 0);
+                    const subText = state.hidePrices ? '' : ` · ${formatMoney(subOcc)}`;
+
+                    return `
+                        <div class="border-b theme-border last:border-b-0">
+                            <div onclick="toggleBlockCollapse('${blockKey.replace(/'/g, "\\'")}', ${completed})"
+                                class="px-4 py-2.5 flex items-center justify-between gap-2 cursor-pointer select-none transition ${
+                                    completed ? 'bg-emerald-500/5 hover:bg-emerald-500/10' : 'hover:opacity-95'
+                                }">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <span class="theme-faint transition-transform duration-200 ${collapsed ? '-rotate-90' : ''}">
+                                        <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                                    </span>
+                                    <span class="text-lg">${occ.emoji}</span>
+                                    <div class="min-w-0">
+                                        <div class="flex items-center gap-1.5 flex-wrap">
+                                            <span class="font-display font-bold text-sm theme-text">${escapeHtml(occ.name)}</span>
+                                            ${completed
+                                                ? `<span class="text-[10px] font-bold bg-emerald-500/15 text-emerald-600 px-2 py-0.5 rounded-full">✓ Todo comprado</span>`
+                                                : `<span class="text-[10px] font-semibold theme-pill px-2 py-0.5 rounded-full">${oGifts.length} ${oGifts.length === 1 ? 'regalo' : 'regalos'}</span>`
+                                            }
+                                        </div>
+                                        <p class="text-[11px] theme-muted">${occ.date ? `${escapeHtml(occ.date)}${subText}` : `${oGifts.length} regalos${subText}`}</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            ${collapsed ? '' : `
+                                <div class="divide-y theme-border pl-4 sm:pl-6 pr-1 bg-black/[0.01]">
+                                    ${oGifts.map(g => renderGiftRow(g, 'none')).join('')}
+                                </div>
+                            `}
+                        </div>
+                    `;
+                }).join('');
 
                 return `
                     <div class="theme-card rounded-3xl border shadow-soft overflow-hidden">
@@ -1004,13 +1220,13 @@
                                     </p>
                                 </div>
                             </div>
-                            <button onclick="openGiftModal(null, null, '${escapeHtml(person).replace(/'/g, "\\'")}')" class="p-2 rounded-xl theme-accent-soft transition" title="Añadir regalo para ${escapeHtml(person)}">
+                            <button type="button" onclick="openGiftModal(null, null, '${safePersonArg}')" class="p-2 rounded-xl theme-accent-soft transition" title="Añadir regalo para ${safePersonArg}">
                                 <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i>
                             </button>
                         </div>
 
-                        <div class="divide-y theme-border">
-                            ${pGifts.map(g => renderGiftRow(g, 'occasion')).join('')}
+                        <div>
+                            ${occBlocksHtml}
                         </div>
                     </div>
                 `;
@@ -1019,10 +1235,12 @@
             container.innerHTML = html;
         }
 
-        // VISTA 3: LISTA DE COMPRAS / PENDIENTES
+        // =====================================================================
+        // VISTA 3: PENDIENTES DE COMPRAR O ENVOLVER
+        // =====================================================================
         function renderShoppingList(container, gifts) {
             let pending = gifts.filter(g => g.status === 'idea' || g.status === 'bought');
-            
+
             if (activeFilter === 'idea') {
                 pending = pending.filter(g => g.status === 'idea');
             } else if (activeFilter === 'bought') {
@@ -1031,8 +1249,8 @@
 
             if (pending.length === 0) {
                 container.innerHTML = renderEmptyState(
-                    '¡Todo bajo control! 🎉', 
-                    'No tienes regalos pendientes de comprar ni de envolver. ¡Disfruta de la fiesta!'
+                    '¡Todo bajo control! 🎉',
+                    'No tienes regalos pendientes de comprar ni de envolver.'
                 );
                 return;
             }
@@ -1076,7 +1294,9 @@
             container.innerHTML = html;
         }
 
-        // Componente de fila de regalo individual
+        // =====================================================================
+        // FILA INDIVIDUAL DE REGALO CON CAMBIO DE ESTADO DE 1 TOQUE
+        // =====================================================================
         function renderGiftRow(gift, badgeMode = 'person') {
             const st = STATUS_CONFIG[gift.status] || STATUS_CONFIG.idea;
             const occ = state.occasions.find(o => o.id === gift.occasionId) || { emoji: '🎁', name: 'Regalo' };
@@ -1087,7 +1307,7 @@
                 contextTag = `<span class="inline-flex items-center gap-1 text-[11px] font-semibold theme-pill px-2 py-0.5 rounded-md">👤 ${escapeHtml(gift.person)}</span>`;
             } else if (badgeMode === 'occasion') {
                 contextTag = `<span class="inline-flex items-center gap-1 text-[11px] font-semibold theme-pill px-2 py-0.5 rounded-md">${occ.emoji} ${escapeHtml(occ.name)}</span>`;
-            } else {
+            } else if (badgeMode === 'both') {
                 contextTag = `
                     <span class="inline-flex items-center gap-1 text-[11px] font-semibold theme-pill px-2 py-0.5 rounded-md">👤 ${escapeHtml(gift.person)}</span>
                     <span class="inline-flex items-center gap-1 text-[11px] font-semibold theme-pill px-2 py-0.5 rounded-md">${occ.emoji} ${escapeHtml(occ.name)}</span>
@@ -1095,7 +1315,7 @@
             }
 
             const priceTag = (!state.hidePrices && gift.price)
-                ? `<span class="text-xs font-bold theme-text ml-1">${formatMoney(gift.price)}</span>`
+                ? `<span class="text-xs font-bold theme-text">${formatMoney(gift.price)}</span>`
                 : '';
 
             return `
@@ -1106,7 +1326,7 @@
                                 ${escapeHtml(gift.name)}
                             </p>
                         </div>
-                        
+
                         <div class="flex items-center gap-1.5 flex-wrap mt-1.5">
                             ${contextTag}
                             ${priceTag}
@@ -1115,8 +1335,7 @@
                         ${gift.notes ? `<p class="text-[11px] theme-faint mt-1 truncate">📝 ${escapeHtml(gift.notes)}</p>` : ''}
                     </div>
 
-                    <!-- Botón de cambio de estado con 1 toque -->
-                    <button onclick="cycleGiftStatus('${gift.id}', event)" 
+                    <button type="button" onclick="cycleGiftStatus('${gift.id}', event)"
                         class="shrink-0 px-3 py-2 rounded-2xl border text-xs font-bold flex items-center gap-1.5 transition active:scale-90 ${st.badgeBg}"
                         title="Toca para cambiar estado">
                         <span>${st.emoji}</span>
@@ -1136,9 +1355,9 @@
             `;
         }
 
-        // =========================================================================
-        // INTERACCIONES Y CRUD DE REGALOS (CON CHIPS DE PERSONAS PERSISTENTES)
-        // =========================================================================
+        // =====================================================================
+        // CRUD DE REGALOS, CHIPS DE DESTINATARIOS Y OCASIONES
+        // =====================================================================
         function switchTab(tab) {
             currentTab = tab;
             activeFilter = 'ALL';
@@ -1173,6 +1392,15 @@
             const current = STATUS_CONFIG[gift.status] || STATUS_CONFIG.idea;
             gift.status = current.next;
             const nextInfo = STATUS_CONFIG[gift.status];
+
+            // Si un bloque acaba de pasar a completado, limpiar override manual para que se auto-pliegue de forma natural
+            const blockKeyOcc = `occ_${gift.occasionId}__person_${gift.person.trim()}`;
+            const blockKeyPerson = `person_${gift.person.trim()}__occ_${gift.occasionId}`;
+            const occPersonGifts = state.gifts.filter(g => g.occasionId === gift.occasionId && g.person.trim() === gift.person.trim());
+            if (isBlockCompleted(occPersonGifts)) {
+                delete blockCollapseOverrides[blockKeyOcc];
+                delete blockCollapseOverrides[blockKeyPerson];
+            }
 
             saveState();
             renderApp();
@@ -1229,10 +1457,10 @@
                 const isSelected = activeClean !== '' && p.toLowerCase() === activeClean;
                 const safeArg = escapeHtml(p).replace(/'/g, "\\'");
                 return `
-                    <button type="button" onclick="selectQuickPerson('${safeArg}')" 
+                    <button type="button" onclick="selectQuickPerson('${safeArg}')"
                         class="text-xs font-bold px-3.5 py-1.5 rounded-full border transition active:scale-95 flex items-center gap-1 ${
-                            isSelected 
-                            ? 'theme-accent-bg border-transparent shadow-xs' 
+                            isSelected
+                            ? 'theme-accent-bg border-transparent shadow-xs'
                             : 'theme-pill theme-border hover:opacity-90'
                         }">
                         <span>${isSelected ? '✓' : '👤'}</span>
@@ -1263,7 +1491,7 @@
             }
             const added = ensurePersonSaved(name);
             renderPersonQuickPills(name);
-            showToast('👤', added ? `"${name}" añadido a tus opciones` : `"${name}" seleccionado`);
+            showToast('👤', added ? `"${name}" añadido como chip rápido` : `"${name}" seleccionado`);
         }
 
         function renderOccasionSelectorGrid(selectedId) {
@@ -1274,8 +1502,8 @@
                 return `
                     <button type="button" onclick="renderOccasionSelectorGrid('${occ.id}')"
                         class="flex items-center gap-2.5 p-2.5 rounded-2xl border text-left transition ${
-                            isSelected 
-                            ? 'theme-accent-border theme-accent-soft' 
+                            isSelected
+                            ? 'theme-accent-border theme-accent-soft'
                             : 'theme-border theme-subtle'
                         }">
                         <span class="text-xl">${occ.emoji}</span>
@@ -1331,8 +1559,15 @@
 
             if (!name || !person || !occasionId) return;
 
-            // Guardar automáticamente el destinatario en la lista persistente de opciones rápidas
             ensurePersonSaved(person);
+
+            // Si se añade o edita como "Idea", asegurar que el bloque quede desplegado para verlo al instante
+            const blockKeyOcc = `occ_${occasionId}__person_${person}`;
+            const blockKeyPerson = `person_${person}__occ_${occasionId}`;
+            if (status === 'idea') {
+                blockCollapseOverrides[blockKeyOcc] = false;
+                blockCollapseOverrides[blockKeyPerson] = false;
+            }
 
             if (id) {
                 const idx = state.gifts.findIndex(g => g.id === id);
@@ -1375,9 +1610,9 @@
             );
         }
 
-        // =========================================================================
-        // AJUSTES, DESTINATARIOS, OCASIONES Y EXPORTACIÓN / IMPORTACIÓN
-        // =========================================================================
+        // =====================================================================
+        // AJUSTES, DESTINATARIOS, OCASIONES Y BACKUP JSON
+        // =====================================================================
         function openSettingsModal() {
             document.getElementById('settings-budget-input').value = state.budget;
             document.getElementById('settings-brand-input').value = state.brandName;
@@ -1492,7 +1727,7 @@
                             </div>
                         </div>
                         ${state.occasions.length > 1 ? `
-                            <button onclick="deleteOccasion('${occ.id}')" class="theme-faint hover:text-rose-500 p-1" title="Eliminar ocasión">
+                            <button type="button" onclick="deleteOccasion('${occ.id}')" class="theme-faint hover:text-rose-500 p-1" title="Eliminar ocasión">
                                 <i data-lucide="trash-2" class="w-4 h-4"></i>
                             </button>
                         ` : ''}
@@ -1531,8 +1766,8 @@
             const hasGifts = state.gifts.some(g => g.occasionId === occId);
             openConfirmModal(
                 '¿Eliminar esta ocasión?',
-                hasGifts 
-                    ? 'Los regalos asociados a esta fecha se moverán a la primera ocasión disponible.' 
+                hasGifts
+                    ? 'Los regalos asociados a esta fecha se moverán a la primera ocasión disponible.'
                     : 'Se eliminará esta fecha de tu lista.',
                 () => {
                     state.occasions = state.occasions.filter(o => o.id !== occId);
@@ -1584,6 +1819,7 @@
                             gifts: imported.gifts,
                             isDemo: false
                         };
+                        blockCollapseOverrides = {};
                         saveState();
                         applyTheme(state.theme, false);
                         applyBrandName();
@@ -1601,9 +1837,9 @@
             reader.readAsText(file);
         }
 
-        // =========================================================================
-        // UTILIDADES UI (MODAL CONFIRMACIÓN, TOAST, FORMATEO)
-        // =========================================================================
+        // =====================================================================
+        // UTILIDADES UI Y REGISTRO PWA SERVICE WORKER
+        // =====================================================================
         function openConfirmModal(title, msg, onConfirm) {
             document.getElementById('confirm-title').textContent = title;
             document.getElementById('confirm-msg').textContent = msg;
@@ -1626,7 +1862,7 @@
             const toast = document.getElementById('toast');
             document.getElementById('toast-icon').textContent = icon;
             document.getElementById('toast-text').textContent = text;
-            
+
             toast.classList.remove('opacity-0', 'translate-y-2');
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => {
@@ -1649,10 +1885,9 @@
                 .replace(/'/g, '&#039;');
         }
 
-        // Arrancar aplicación al cargar
         window.addEventListener('DOMContentLoaded', initApp);
 
-        // Registrar Service Worker para PWA offline en GitHub Pages
+        // Registrar Service Worker para funcionamiento offline y PWA en GitHub Pages
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('./sw.js')
