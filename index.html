@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta id="meta-theme-color" name="theme-color" content="#234E3D">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>La Saca · Organizador de Regalos</title>
+    
+    <!-- PWA Manifest para GitHub Pages -->
+    <link rel="manifest" href="./manifest.json">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(28, 25, 23, 0.06)',
+                        'float': '0 10px 25px -5px var(--accent-shadow)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =====================================================================
+           SISTEMA DE 5 TEMAS / SKINS VISUALES (CSS VARIABLES)
+           ===================================================================== */
+        :root, [data-theme="nordic"] {
+            --bg-app: #F7F5F0;
+            --bg-header: rgba(247, 245, 240, 0.92);
+            --bg-card: #FFFFFF;
+            --bg-subtle: #ECE9E0;
+            --bg-pill: #E2DFD4;
+            --border-color: #DCD8CA;
+            --text-main: #1C241E;
+            --text-muted: #5A665D;
+            --text-faint: #88948B;
+            --accent: #234E3D;
+            --accent-hover: #193A2D;
+            --accent-soft: #E1EFE8;
+            --accent-text: #1B4233;
+            --accent-shadow: rgba(35, 78, 61, 0.35);
+            --gradient-logo: linear-gradient(135deg, #234E3D, #C97A57);
+        }
+
+        [data-theme="peach"] {
+            --bg-app: #FFF8F4;
+            --bg-header: rgba(255, 248, 244, 0.92);
+            --bg-card: #FFFFFF;
+            --bg-subtle: #FBECE4;
+            --bg-pill: #F6DFD3;
+            --border-color: #F2D5C7;
+            --text-main: #33201A;
+            --text-muted: #78584D;
+            --text-faint: #A68579;
+            --accent: #E06D53;
+            --accent-hover: #C9583F;
+            --accent-soft: #FCEAE5;
+            --accent-text: #B54931;
+            --accent-shadow: rgba(224, 109, 83, 0.35);
+            --gradient-logo: linear-gradient(135deg, #E06D53, #52A388);
+        }
+
+        [data-theme="orange"] {
+            --bg-app: #FFF9F2;
+            --bg-header: rgba(255, 249, 242, 0.92);
+            --bg-card: #FFFFFF;
+            --bg-subtle: #FDECD8;
+            --bg-pill: #FADEC0;
+            --border-color: #F5CFA8;
+            --text-main: #2B1B12;
+            --text-muted: #734E38;
+            --text-faint: #A37A62;
+            --accent: #E85D04;
+            --accent-hover: #CC5002;
+            --accent-soft: #FFF0E3;
+            --accent-text: #C44900;
+            --accent-shadow: rgba(232, 93, 4, 0.35);
+            --gradient-logo: linear-gradient(135deg, #E85D04, #F48C06);
+        }
+
+        [data-theme="christmas"] {
+            --bg-app: #FDF8F5;
+            --bg-header: rgba(253, 248, 245, 0.92);
+            --bg-card: #FFFFFF;
+            --bg-subtle: #F6EAE6;
+            --bg-pill: #EEDBD5;
+            --border-color: #E5CBC3;
+            --text-main: #261414;
+            --text-muted: #6E4747;
+            --text-faint: #9E7575;
+            --accent: #B91C1C;
+            --accent-hover: #991B1B;
+            --accent-soft: #FEE2E2;
+            --accent-text: #991B1B;
+            --accent-shadow: rgba(185, 28, 28, 0.35);
+            --gradient-logo: linear-gradient(135deg, #B91C1C, #166534);
+        }
+
+        [data-theme="midnight"] {
+            --bg-app: #0B132B;
+            --bg-header: rgba(11, 19, 43, 0.92);
+            --bg-card: #1C2541;
+            --bg-subtle: #243054;
+            --bg-pill: #2E3B5E;
+            --border-color: #2E3B5E;
+            --text-main: #F1F5F9;
+            --text-muted: #CBD5E1;
+            --text-faint: #94A3B8;
+            --accent: #E0AA3E;
+            --accent-hover: #C8932B;
+            --accent-soft: rgba(224, 170, 62, 0.16);
+            --accent-text: #F3C65F;
+            --accent-shadow: rgba(224, 170, 62, 0.28);
+            --gradient-logo: linear-gradient(135deg, #E0AA3E, #3A506B);
+        }
+
+        body {
+            background-color: var(--bg-app);
+            color: var(--text-main);
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* Clases semánticas conectadas al tema activo */
+        .theme-header { background-color: var(--bg-header); border-color: var(--border-color); }
+        .theme-card { background-color: var(--bg-card); border-color: var(--border-color); }
+        .theme-subtle { background-color: var(--bg-subtle); }
+        .theme-pill { background-color: var(--bg-pill); color: var(--text-main); }
+        .theme-border { border-color: var(--border-color); }
+        .theme-text { color: var(--text-main); }
+        .theme-muted { color: var(--text-muted); }
+        .theme-faint { color: var(--text-faint); }
+        .theme-accent-bg { background-color: var(--accent); color: #ffffff; }
+        .theme-accent-bg:hover { background-color: var(--accent-hover); }
+        .theme-accent-soft { background-color: var(--accent-soft); color: var(--accent-text); }
+        .theme-accent-text { color: var(--accent-text); }
+        .theme-accent-border { border-color: var(--accent); }
+        .theme-logo { background: var(--gradient-logo); }
+        
+        /* Contraste oscuro en texto cuando el fondo accent es dorado en Azul Noche */
+        [data-theme="midnight"] .theme-accent-bg {
+            color: #0B132B;
+        }
+
+        /* Ocultar barras de scroll horizontales manteniendo funcionalidad */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Transiciones suaves para modales y tarjetas */
+        .modal-enter {
+            animation: modalFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(16px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-28">
+
+    <!-- ENCABEZADO STICKY & RESUMEN DE PRESUPUESTO -->
+    <header class="sticky top-0 z-30 theme-header backdrop-blur-md border-b">
+        <div class="max-w-3xl mx-auto px-4 pt-3 pb-3">
+            <!-- Fila Superior: Logo, Selector de Tema, Ojito Privacidad y Ajustes -->
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl theme-logo flex items-center justify-center text-white text-xl shadow-sm">
+                        🎁
+                    </div>
+                    <div>
+                        <h1 id="app-brand-title" class="font-display font-extrabold text-lg leading-tight theme-text tracking-tight">La Saca</h1>
+                        <p class="text-xs theme-muted font-medium">Tu magia bien organizada</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    <!-- Botón Selector Rápido de Skin / Tema -->
+                    <button onclick="cycleTheme()" id="btn-theme-cycle" class="px-2.5 py-2 rounded-2xl theme-card border theme-text hover:opacity-90 shadow-xs transition active:scale-95 flex items-center gap-1.5 text-xs font-bold" title="Cambiar estilo visual">
+                        <span id="current-theme-emoji">🌿</span>
+                        <span id="current-theme-label" class="hidden sm:inline">Nórdico</span>
+                    </button>
+
+                    <!-- Botón Ojito (Ocultar/Mostrar Precios) -->
+                    <button onclick="toggleHidePrices()" id="btn-toggle-prices" class="p-2.5 rounded-2xl theme-card border theme-muted hover:opacity-90 shadow-xs transition active:scale-95" title="Ocultar o mostrar precios">
+                        <i id="eye-icon" data-lucide="eye" class="w-5 h-5"></i>
+                    </button>
+
+                    <!-- Botón Ajustes -->
+                    <button onclick="openSettingsModal()" class="p-2.5 rounded-2xl theme-card border theme-muted hover:opacity-90 shadow-xs transition active:scale-95" title="Ajustes, Destinatarios, Ocasiones y Respaldo">
+                        <i data-lucide="settings-2" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel Resumen Compacto: Progreso y Presupuesto -->
+            <div class="theme-card rounded-2xl p-3.5 border shadow-soft">
+                <div class="grid grid-cols-3 gap-2 divide-x theme-border text-center">
+                    <div class="px-1">
+                        <span class="block text-[11px] font-semibold uppercase tracking-wider theme-faint">Regalos</span>
+                        <span id="stat-count" class="font-display font-bold text-base sm:text-lg theme-text">0/0</span>
+                        <span class="block text-[10px] text-emerald-500 font-medium" id="stat-count-sub">comprados</span>
+                    </div>
+                    <div class="px-1">
+                        <span class="block text-[11px] font-semibold uppercase tracking-wider theme-faint">Gastado</span>
+                        <span id="stat-spent" class="font-display font-bold text-base sm:text-lg theme-accent-text">0 €</span>
+                        <span class="block text-[10px] theme-faint font-medium" id="stat-total-est">de 0 € total</span>
+                    </div>
+                    <div class="px-1 cursor-pointer group" onclick="editGlobalBudget()" title="Toca para editar tu presupuesto límite">
+                        <span class="block text-[11px] font-semibold uppercase tracking-wider theme-faint flex items-center justify-center gap-1">
+                            Límite <i data-lucide="pencil" class="w-2.5 h-2.5 theme-faint"></i>
+                        </span>
+                        <span id="stat-budget" class="font-display font-bold text-base sm:text-lg theme-text">450 €</span>
+                        <span class="block text-[10px] font-medium" id="stat-remaining">quedan 450 €</span>
+                    </div>
+                </div>
+                
+                <!-- Barra de progreso visual -->
+                <div class="mt-2.5 w-full theme-subtle h-2 rounded-full overflow-hidden flex">
+                    <div id="progress-bought" class="bg-emerald-500 h-full transition-all duration-500" style="width: 0%"></div>
+                    <div id="progress-idea" class="bg-amber-400 h-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Pestañas de Navegación Principales -->
+            <nav class="flex gap-1.5 mt-3 theme-subtle p-1 rounded-2xl">
+                <button onclick="switchTab('occasions')" id="tab-occasions" class="flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 theme-card theme-text shadow-xs">
+                    <span>🎄</span> Por Ocasión
+                </button>
+                <button onclick="switchTab('people')" id="tab-people" class="flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 theme-muted">
+                    <span>👨‍👩‍👧‍👦</span> Por Persona
+                </button>
+                <button onclick="switchTab('shopping')" id="tab-shopping" class="flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 theme-muted relative">
+                    <span>🛒</span> Pendientes
+                    <span id="badge-pending" class="hidden theme-accent-bg text-[10px] font-bold px-1.5 py-0.2 rounded-full">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- BANNER DATOS DE EJEMPLO (Si están activos) -->
+    <div id="demo-banner" class="hidden max-w-3xl mx-auto px-4 mt-3">
+        <div class="theme-accent-soft border theme-border rounded-2xl p-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <span class="text-xl">✨</span>
+                <p class="text-xs leading-snug">
+                    Estás viendo <strong>datos de ejemplo</strong> (Tió, Papá Noel, Reyes y Cumpleaños).
+                </p>
+            </div>
+            <button onclick="clearDemoData()" class="shrink-0 text-xs font-bold theme-accent-bg px-3 py-1.5 rounded-xl transition">
+                Limpiar todo
+            </button>
+        </div>
+    </div>
+
+    <!-- BARRA DE BÚSQUEDA Y FILTROS RÁPIDOS -->
+    <section class="max-w-3xl mx-auto px-4 mt-3">
+        <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 theme-faint absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="search-input" oninput="renderApp()" placeholder="Buscar regalo, persona, tienda o nota..." class="w-full theme-card border rounded-2xl pl-10 pr-9 py-2.5 text-sm theme-text placeholder-stone-400 focus:outline-none focus:ring-2 transition shadow-xs">
+            <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 theme-faint p-1">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+        
+        <!-- Chips de filtro contextual -->
+        <div id="filter-chips" class="flex gap-2 overflow-x-auto no-scrollbar py-2.5"></div>
+    </section>
+
+    <!-- CONTENIDO PRINCIPAL DINÁMICO -->
+    <main id="main-content" class="max-w-3xl mx-auto px-4 space-y-5 mt-1">
+        <!-- Renderizado por JS -->
+    </main>
+
+    <!-- BOTÓN FLOTANTE AÑADIR REGALO (+) -->
+    <button onclick="openGiftModal()" class="fixed bottom-6 right-6 z-40 theme-accent-bg rounded-full px-5 py-4 shadow-float flex items-center gap-2 font-display font-bold text-sm sm:text-base transition-transform active:scale-95">
+        <i data-lucide="plus" class="w-6 h-6 stroke-[2.5]"></i>
+        <span>Nuevo Regalo</span>
+    </button>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: AÑADIR / EDITAR REGALO                                       -->
+    <!-- ===================================================================== -->
+    <div id="gift-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="theme-card w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] overflow-y-auto modal-enter border">
+            <div class="sticky top-0 theme-card px-5 py-4 border-b theme-border flex items-center justify-between z-10">
+                <h2 id="gift-modal-title" class="font-display font-bold text-lg theme-text">Nuevo Regalo 🎁</h2>
+                <button onclick="closeGiftModal()" class="p-2 rounded-full theme-subtle theme-muted">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="gift-form" onsubmit="saveGift(event)" class="p-5 space-y-4">
+                <input type="hidden" id="gift-id">
+
+                <!-- Nombre del regalo -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider theme-muted mb-1.5">¿Qué regalo es? *</label>
+                    <input type="text" id="gift-name" required placeholder="Ej. Lego Star Wars, Bufanda de lana, Libro..." class="w-full theme-subtle border theme-border rounded-2xl px-4 py-3 text-sm font-medium theme-text focus:outline-none">
+                </div>
+
+                <!-- Destinatario / Persona con chips persistentes y botón + Añadir -->
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="block text-xs font-bold uppercase tracking-wider theme-muted">¿Para quién es? *</label>
+                        <span class="text-[11px] theme-faint">Toca o escribe un nombre nuevo</span>
+                    </div>
+                    
+                    <!-- Chips de personas sugeridas + guardadas -->
+                    <div id="person-quick-pills" class="flex flex-wrap gap-1.5 mb-2.5"></div>
+                    
+                    <!-- Input con botón + Añadir explícito para guardar inmediatamente como opción -->
+                    <div class="flex gap-2">
+                        <div class="relative flex-1">
+                            <i data-lucide="user" class="w-4 h-4 theme-faint absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="gift-person" oninput="onPersonInputChange()" required placeholder="Escribe un nombre nuevo o elige..." class="w-full theme-subtle border theme-border rounded-2xl pl-10 pr-4 py-2.5 text-sm font-medium theme-text focus:outline-none">
+                        </div>
+                        <button type="button" onclick="addPersonOptionManually()" class="shrink-0 theme-accent-soft border theme-accent-border font-bold text-xs px-3.5 py-2.5 rounded-2xl transition active:scale-95 flex items-center gap-1" title="Guardar este nombre en tus opciones rápidas">
+                            <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+                            <span>Añadir</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ocasión / Quién lo trae -->
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="block text-xs font-bold uppercase tracking-wider theme-muted">¿Quién lo trae / Ocasión? *</label>
+                        <button type="button" onclick="toggleQuickOccasionCreator()" class="text-xs font-bold theme-accent-text hover:underline">+ Nueva ocasión</button>
+                    </div>
+                    
+                    <!-- Mini creador rápido de ocasión inline -->
+                    <div id="quick-occasion-box" class="hidden theme-accent-soft border theme-border rounded-2xl p-3 mb-2.5 space-y-2">
+                        <div class="flex gap-2">
+                            <input type="text" id="new-occ-emoji" value="🎂" maxlength="4" class="w-14 text-center theme-card border theme-border rounded-xl py-1.5 text-lg theme-text" placeholder="🎉">
+                            <input type="text" id="new-occ-name" placeholder="Nombre (ej. Cumpleaños Pol)" class="flex-1 theme-card border theme-border rounded-xl px-3 py-1.5 text-sm theme-text">
+                        </div>
+                        <div class="flex gap-2">
+                            <input type="text" id="new-occ-date" placeholder="Fecha (ej. 14 Feb)" class="flex-1 theme-card border theme-border rounded-xl px-3 py-1.5 text-xs theme-text">
+                            <button type="button" onclick="addQuickOccasion()" class="theme-accent-bg text-xs font-bold px-3.5 py-1.5 rounded-xl">Crear</button>
+                        </div>
+                    </div>
+
+                    <div id="occasion-selector-grid" class="grid grid-cols-2 gap-2"></div>
+                    <input type="hidden" id="gift-occasion" required>
+                </div>
+
+                <!-- Precio y Estado -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider theme-muted mb-1.5">Precio (€)</label>
+                        <div class="relative">
+                            <input type="number" id="gift-price" step="0.01" min="0" placeholder="0.00" class="w-full theme-subtle border theme-border rounded-2xl pl-4 pr-8 py-2.5 text-sm font-semibold theme-text focus:outline-none">
+                            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 theme-faint font-bold text-sm">€</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider theme-muted mb-1.5">Estado actual</label>
+                        <select id="gift-status" class="w-full theme-subtle border theme-border rounded-2xl px-3 py-2.5 text-sm font-semibold theme-text focus:outline-none">
+                            <option value="idea">💡 Idea</option>
+                            <option value="bought">🛍️ Comprado</option>
+                            <option value="wrapped">🎁 Envuelto</option>
+                            <option value="delivered">✅ Entregado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Notas / Tienda / Enlace -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider theme-muted mb-1.5">Notas, Tienda o Enlace</label>
+                    <textarea id="gift-notes" rows="2" placeholder="Ej. Talla M, comprado en Abacus, esconder en el armario..." class="w-full theme-subtle border theme-border rounded-2xl px-4 py-2.5 text-sm theme-text focus:outline-none"></textarea>
+                </div>
+
+                <!-- Botones de acción -->
+                <div class="pt-2 flex items-center gap-2.5">
+                    <button type="button" id="btn-delete-gift" onclick="deleteCurrentGift()" class="hidden p-3.5 rounded-2xl bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 transition" title="Eliminar regalo">
+                        <i data-lucide="trash-2" class="w-5 h-5"></i>
+                    </button>
+                    <button type="submit" class="flex-1 theme-accent-bg font-display font-bold py-3.5 px-6 rounded-2xl shadow-md transition active:scale-98">
+                        Guardar Regalo
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: AJUSTES, ESTILO VISUAL, DESTINATARIOS, NOMBRE Y BACKUP JSON  -->
+    <!-- ===================================================================== -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="theme-card w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[90vh] overflow-y-auto modal-enter border">
+            <div class="sticky top-0 theme-card px-5 py-4 border-b theme-border flex items-center justify-between z-10">
+                <h2 class="font-display font-bold text-lg theme-text">Ajustes y Estilo ⚙️</h2>
+                <button onclick="closeSettingsModal()" class="p-2 rounded-full theme-subtle theme-muted">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-5 space-y-6">
+                <!-- Selector de Tema / Skin Visual (5 temas) -->
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-wider theme-faint mb-2.5">Estilo Visual (Skin)</h3>
+                    <div id="theme-cards-grid" class="grid grid-cols-2 gap-2.5"></div>
+                </div>
+
+                <!-- Personalizar Nombre de la App -->
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-wider theme-faint mb-2">Nombre de tu App</h3>
+                    <div class="flex flex-wrap gap-1.5 mb-2">
+                        <button type="button" onclick="setBrandName('La Saca')" class="text-xs font-semibold theme-pill px-2.5 py-1 rounded-lg">La Saca</button>
+                        <button type="button" onclick="setBrandName('RegalApp')" class="text-xs font-semibold theme-pill px-2.5 py-1 rounded-lg">RegalApp</button>
+                        <button type="button" onclick="setBrandName('Tió & Co.')" class="text-xs font-semibold theme-pill px-2.5 py-1 rounded-lg">Tió & Co.</button>
+                        <button type="button" onclick="setBrandName('Regalario')" class="text-xs font-semibold theme-pill px-2.5 py-1 rounded-lg">Regalario</button>
+                        <button type="button" onclick="setBrandName('El Altillo')" class="text-xs font-semibold theme-pill px-2.5 py-1 rounded-lg">El Altillo</button>
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" id="settings-brand-input" placeholder="Nombre personalizado..." class="flex-1 theme-subtle border theme-border rounded-2xl px-3.5 py-2 text-sm font-bold theme-text">
+                        <button onclick="saveBrandFromInput()" class="theme-accent-bg font-bold text-xs px-4 py-2 rounded-2xl">Aplicar</button>
+                    </div>
+                </div>
+
+                <!-- Presupuesto Global -->
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-wider theme-faint mb-2">Presupuesto Límite Total</h3>
+                    <div class="flex gap-2">
+                        <div class="relative flex-1">
+                            <input type="number" id="settings-budget-input" class="w-full theme-subtle border theme-border rounded-2xl pl-4 pr-8 py-2.5 text-sm font-bold theme-text">
+                            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 theme-faint font-bold">€</span>
+                        </div>
+                        <button onclick="saveBudgetFromSettings()" class="theme-accent-bg font-bold text-sm px-5 py-2.5 rounded-2xl transition">
+                            Actualizar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Gestionar Destinatarios / Personas Rápidas -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-xs font-bold uppercase tracking-wider theme-faint">Destinatarios (Opciones Rápidas)</h3>
+                        <button type="button" onclick="restoreDefaultPeople()" class="text-[11px] font-bold theme-accent-text hover:underline">Restaurar sugeridos</button>
+                    </div>
+                    <div id="settings-people-list" class="flex flex-wrap gap-2 mb-2.5"></div>
+                    <div class="flex gap-2">
+                        <input type="text" id="set-person-name" placeholder="Añadir persona (ej. Tía Ana, Lucas...)" class="flex-1 theme-subtle border theme-border rounded-2xl px-3.5 py-2 text-sm theme-text">
+                        <button type="button" onclick="addPersonFromSettings()" class="theme-accent-bg font-bold text-xs px-4 py-2 rounded-2xl">+ Añadir</button>
+                    </div>
+                </div>
+
+                <!-- Gestionar Ocasiones / Fechas -->
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-wider theme-faint mb-2">Ocasiones y Fechas Especiales</h3>
+                    <div id="settings-occasions-list" class="space-y-2 mb-3"></div>
+                    
+                    <div class="theme-subtle p-3 rounded-2xl border theme-border space-y-2">
+                        <p class="text-xs font-bold theme-text">Añadir fecha o personaje:</p>
+                        <div class="flex gap-2">
+                            <input type="text" id="set-occ-emoji" value="🎂" maxlength="4" class="w-12 text-center theme-card border theme-border rounded-xl py-2 text-base theme-text">
+                            <input type="text" id="set-occ-name" placeholder="Ej. Cumpleaños Mamá" class="flex-1 theme-card border theme-border rounded-xl px-3 py-2 text-sm theme-text">
+                            <input type="text" id="set-occ-date" placeholder="Ej. 15 May" class="w-24 theme-card border theme-border rounded-xl px-3 py-2 text-sm theme-text">
+                        </div>
+                        <button onclick="addOccasionFromSettings()" class="w-full theme-accent-bg font-bold text-xs py-2.5 rounded-xl transition">
+                            + Añadir Ocasión
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Copia de Seguridad (JSON) -->
+                <div class="border-t theme-border pt-5">
+                    <h3 class="text-xs font-bold uppercase tracking-wider theme-faint mb-2">Copia de Seguridad y Datos</h3>
+                    <p class="text-xs theme-muted mb-3">Tus datos se guardan automáticamente en este navegador. Puedes exportar un archivo para pasarlos a otro móvil o guardar respaldo.</p>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button onclick="exportDataJSON()" class="flex items-center justify-center gap-2 theme-subtle theme-text font-bold text-xs py-3 px-4 rounded-2xl transition">
+                            <i data-lucide="download" class="w-4 h-4"></i> Exportar JSON
+                        </button>
+                        <label class="flex items-center justify-center gap-2 theme-subtle theme-text font-bold text-xs py-3 px-4 rounded-2xl transition cursor-pointer">
+                            <i data-lucide="upload" class="w-4 h-4"></i> Importar JSON
+                            <input type="file" id="import-json-input" accept=".json" onchange="importDataJSON(event)" class="hidden">
+                        </label>
+                    </div>
+                    
+                    <div class="mt-3 flex gap-2">
+                        <button onclick="loadDemoData(true)" class="flex-1 text-xs font-semibold theme-muted hover:underline py-2">
+                            Restaurar ejemplos iniciales
+                        </button>
+                        <button onclick="clearDemoData()" class="flex-1 text-xs font-semibold text-rose-500 hover:underline py-2">
+                            Borrar todos los regalos
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE CONFIRMACIÓN PERSONALIZADO -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="theme-card w-full max-w-sm rounded-3xl p-6 shadow-2xl modal-enter text-center border">
+            <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-500 flex items-center justify-center mx-auto mb-3 text-2xl">
+                ⚠️
+            </div>
+            <h3 id="confirm-title" class="font-display font-bold text-lg theme-text mb-1">¿Estás seguro?</h3>
+            <p id="confirm-msg" class="text-sm theme-muted mb-5">Esta acción no se puede deshacer.</p>
+            <div class="flex gap-2.5">
+                <button onclick="closeConfirmModal()" class="flex-1 py-2.5 px-4 rounded-2xl theme-subtle theme-text font-bold text-sm transition">
+                    Cancelar
+                </button>
+                <button id="confirm-ok-btn" class="flex-1 py-2.5 px-4 rounded-2xl bg-rose-600 text-white font-bold text-sm hover:bg-rose-700 transition">
+                    Sí, continuar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST DE NOTIFICACIÓN RÁPIDA -->
+    <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
+        <div class="bg-stone-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 border border-white/10">
+            <span id="toast-icon">✨</span>
+            <span id="toast-text">Guardado</span>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // ESTADO GLOBAL, 5 TEMAS Y CONFIGURACIÓN DE DATOS
+        // =========================================================================
+        const STORAGE_KEY = 'lasaca_data_v3';
+
+        const THEMES = [
+            { id: 'nordic',    name: 'Bosque Nórdico',    short: 'Nórdico',   emoji: '🌿', previewBg: '#F7F5F0', previewAccent: '#234E3D', themeColor: '#234E3D' },
+            { id: 'peach',     name: 'Melocotón & Menta', short: 'Melocotón', emoji: '🍑', previewBg: '#FFF8F4', previewAccent: '#E06D53', themeColor: '#E06D53' },
+            { id: 'orange',    name: 'Naranja Vital',     short: 'Naranja',   emoji: '🍊', previewBg: '#FFF9F2', previewAccent: '#E85D04', themeColor: '#E85D04' },
+            { id: 'christmas', name: 'Rojo Navidad',      short: 'Navidad',   emoji: '🎅', previewBg: '#FDF8F5', previewAccent: '#B91C1C', themeColor: '#B91C1C' },
+            { id: 'midnight',  name: 'Azul Noche',        short: 'Noche',     emoji: '🌌', previewBg: '#0B132B', previewAccent: '#E0AA3E', themeColor: '#0B132B' }
+        ];
+
+        const DEFAULT_PEOPLE = ['Pol', 'Marc', 'Papá', 'Mamá', 'Abuelos'];
+
+        const STATUS_CONFIG = {
+            idea:      { label: 'Idea',      emoji: '💡', badgeBg: 'bg-amber-500/15 text-amber-600 border-amber-500/30', next: 'bought' },
+            bought:    { label: 'Comprado',  emoji: '🛍️', badgeBg: 'bg-sky-500/15 text-sky-600 border-sky-500/30',       next: 'wrapped' },
+            wrapped:   { label: 'Envuelto',  emoji: '🎁', badgeBg: 'bg-purple-500/15 text-purple-600 border-purple-500/30', next: 'delivered' },
+            delivered: { label: 'Entregado', emoji: '✅', badgeBg: 'bg-emerald-500/15 text-emerald-600 border-emerald-500/30', next: 'idea' }
+        };
+
+        const DEFAULT_OCCASIONS = [
+            { id: 'occ_tio',   name: 'Caga Tió',    date: '24 Dic', emoji: '🪵' },
+            { id: 'occ_noel',  name: 'Papá Noel',   date: '25 Dic', emoji: '🎅' },
+            { id: 'occ_reyes', name: 'Reyes Magos', date: '6 Ene',  emoji: '👑' },
+            { id: 'occ_cumple',name: 'Cumpleaños',  date: 'Varios', emoji: '🎂' }
+        ];
+
+        const DEMO_GIFTS = [
+            { id: 'g1', name: 'Cuento "El Monstruo de Colores" Pop-Up', person: 'Pol', occasionId: 'occ_tio', price: 22.50, status: 'wrapped', notes: 'Comprado en Abacus. Escondido en el altillo.' },
+            { id: 'g2', name: 'Pijama polar de dinosaurios', person: 'Marc', occasionId: 'occ_tio', price: 18.00, status: 'bought', notes: 'Talla 3-4 años.' },
+            { id: 'g3', name: 'Turrón de yema tostada artesano', person: 'Abuelos', occasionId: 'occ_tio', price: 14.90, status: 'idea', notes: 'Encargar en la pastelería del barrio.' },
+            { id: 'g4', name: 'Tren de madera magnético con vías', person: 'Pol', occasionId: 'occ_noel', price: 45.00, status: 'bought', notes: 'Amazon Prime, llega el martes.' },
+            { id: 'g5', name: 'Cafetera Italiana Bialetti 6 tazas', person: 'Mamá', occasionId: 'occ_noel', price: 34.95, status: 'wrapped', notes: 'Color rojo clásico.' },
+            { id: 'g6', name: 'Bicicleta sin pedales', person: 'Marc', occasionId: 'occ_reyes', price: 69.00, status: 'bought', notes: 'Falta comprar el casco a juego.' },
+            { id: 'g7', name: 'Zapatillas Trail Running', person: 'Papá', occasionId: 'occ_reyes', price: 89.90, status: 'idea', notes: 'Número 43, mirar oferta en Decathlon.' },
+            { id: 'g8', name: 'Kit de pintura con acuarelas', person: 'Pol', occasionId: 'occ_cumple', price: 24.00, status: 'idea', notes: 'Para su cumple en febrero.' }
+        ];
+
+        let state = {
+            brandName: 'La Saca',
+            theme: 'nordic',
+            hidePrices: false,
+            budget: 450,
+            people: [...DEFAULT_PEOPLE],
+            occasions: [],
+            gifts: [],
+            isDemo: false
+        };
+
+        let currentTab = 'occasions';
+        let activeFilter = 'ALL';
+        let confirmCallback = null;
+
+        // =========================================================================
+        // INICIALIZACIÓN Y PERSISTENCIA
+        // =========================================================================
+        function initApp() {
+            const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('regalapp_data_v2') || localStorage.getItem('regalapp_data_v1');
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    state.brandName = parsed.brandName || 'La Saca';
+                    // Migrar tema antiguo 'lavender' si existiera al tema 'nordic'
+                    const validTheme = THEMES.some(t => t.id === parsed.theme) ? parsed.theme : 'nordic';
+                    state.theme = validTheme;
+                    state.hidePrices = Boolean(parsed.hidePrices);
+                    state.budget = parsed.budget ?? 450;
+                    state.occasions = parsed.occasions && parsed.occasions.length ? parsed.occasions : [...DEFAULT_OCCASIONS];
+                    state.gifts = Array.isArray(parsed.gifts) ? parsed.gifts : [];
+                    state.isDemo = Boolean(parsed.isDemo);
+
+                    // Combinar lista persistente de personas con las existentes en regalos
+                    const savedPeople = Array.isArray(parsed.people) && parsed.people.length ? parsed.people : [...DEFAULT_PEOPLE];
+                    state.people = mergeUniquePeople(savedPeople, state.gifts.map(g => g.person));
+                } catch (e) {
+                    loadDemoData(false);
+                }
+            } else {
+                loadDemoData(false);
+            }
+            applyTheme(state.theme, false);
+            applyBrandName();
+            renderApp();
+        }
+
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        }
+
+        // =========================================================================
+        // GESTIÓN PERSISTENTE DE DESTINATARIOS / PERSONAS
+        // =========================================================================
+        function mergeUniquePeople(baseList, extraList = []) {
+            const map = new Map();
+            [...baseList, ...extraList].forEach(name => {
+                const clean = String(name || '').trim();
+                if (!clean) return;
+                const key = clean.toLowerCase();
+                if (!map.has(key)) {
+                    map.set(key, clean);
+                }
+            });
+            return Array.from(map.values());
+        }
+
+        function ensurePersonSaved(name) {
+            const clean = String(name || '').trim();
+            if (!clean) return false;
+            const exists = state.people.some(p => p.toLowerCase() === clean.toLowerCase());
+            if (!exists) {
+                state.people.push(clean);
+                saveState();
+                return true;
+            }
+            return false;
+        }
+
+        function getAllAvailablePeople() {
+            // Siempre devuelve al menos los sugeridos si la lista estuviera vacía, más los guardados y los de regalos
+            const combined = mergeUniquePeople(state.people, state.gifts.map(g => g.person));
+            return combined.length > 0 ? combined : [...DEFAULT_PEOPLE];
+        }
+
+        // =========================================================================
+        // GESTIÓN DE TEMAS (5 SKINS), NOMBRE Y PRIVACIDAD (OJITO)
+        // =========================================================================
+        function applyTheme(themeId, notify = true) {
+            const themeObj = THEMES.find(t => t.id === themeId) || THEMES[0];
+            state.theme = themeObj.id;
+            document.documentElement.setAttribute('data-theme', themeObj.id);
+            
+            // Actualizar meta theme-color dinámicamente para la barra del navegador móvil
+            const metaTheme = document.getElementById('meta-theme-color');
+            if (metaTheme) metaTheme.setAttribute('content', themeObj.themeColor);
+
+            document.getElementById('current-theme-emoji').textContent = themeObj.emoji;
+            document.getElementById('current-theme-label').textContent = themeObj.short;
+
+            if (notify) {
+                saveState();
+                renderThemeCardsGrid();
+                showToast(themeObj.emoji, `Estilo: ${themeObj.name}`);
+            }
+        }
+
+        function cycleTheme() {
+            const idx = THEMES.findIndex(t => t.id === state.theme);
+            const nextTheme = THEMES[(idx + 1) % THEMES.length];
+            applyTheme(nextTheme.id, true);
+        }
+
+        function toggleHidePrices() {
+            state.hidePrices = !state.hidePrices;
+            saveState();
+            renderApp();
+            showToast(state.hidePrices ? '🙈' : '👁️', state.hidePrices ? 'Precios ocultos' : 'Precios visibles');
+        }
+
+        function applyBrandName() {
+            const name = state.brandName || 'La Saca';
+            document.getElementById('app-brand-title').textContent = name;
+            document.title = `${name} · Organizador de Regalos`;
+        }
+
+        function setBrandName(name) {
+            state.brandName = name.trim() || 'La Saca';
+            document.getElementById('settings-brand-input').value = state.brandName;
+            applyBrandName();
+            saveState();
+            showToast('🏷️', `Nombre cambiado a "${state.brandName}"`);
+        }
+
+        function saveBrandFromInput() {
+            const val = document.getElementById('settings-brand-input').value.trim();
+            if (val) setBrandName(val);
+        }
+
+        function loadDemoData(showFeedback = true) {
+            state.budget = 450;
+            state.people = [...DEFAULT_PEOPLE];
+            state.occasions = JSON.parse(JSON.stringify(DEFAULT_OCCASIONS));
+            state.gifts = JSON.parse(JSON.stringify(DEMO_GIFTS));
+            state.isDemo = true;
+            saveState();
+            activeFilter = 'ALL';
+            renderApp();
+            if (showFeedback) {
+                closeSettingsModal();
+                showToast('✨', 'Datos de ejemplo restaurados');
+            }
+        }
+
+        function clearDemoData() {
+            openConfirmModal(
+                '¿Limpiar todos los regalos?',
+                'Se borrarán los regalos actuales para que empieces tu lista desde cero. Se mantendrán tus destinatarios y ocasiones.',
+                () => {
+                    state.gifts = [];
+                    state.isDemo = false;
+                    saveState();
+                    closeSettingsModal();
+                    renderApp();
+                    showToast('🧹', 'Lista limpia y lista para tus regalos');
+                }
+            );
+        }
+
+        // =========================================================================
+        // RENDERIZADO PRINCIPAL Y VISTAS
+        // =========================================================================
+        function renderApp() {
+            updateEyeButtonUI();
+            updateStats();
+            updateBanner();
+            renderFilterChips();
+
+            const main = document.getElementById('main-content');
+            const searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
+            
+            document.getElementById('clear-search').classList.toggle('hidden', searchQuery === '');
+
+            let filteredGifts = state.gifts.filter(g => {
+                if (!searchQuery) return true;
+                const occ = state.occasions.find(o => o.id === g.occasionId);
+                const occName = occ ? occ.name.toLowerCase() : '';
+                return (
+                    g.name.toLowerCase().includes(searchQuery) ||
+                    g.person.toLowerCase().includes(searchQuery) ||
+                    (g.notes && g.notes.toLowerCase().includes(searchQuery)) ||
+                    occName.includes(searchQuery)
+                );
+            });
+
+            if (currentTab === 'occasions') {
+                renderByOccasion(main, filteredGifts);
+            } else if (currentTab === 'people') {
+                renderByPerson(main, filteredGifts);
+            } else if (currentTab === 'shopping') {
+                renderShoppingList(main, filteredGifts);
+            }
+
+            lucide.createIcons();
+        }
+
+        function updateEyeButtonUI() {
+            const btn = document.getElementById('btn-toggle-prices');
+            const icon = document.getElementById('eye-icon');
+            if (state.hidePrices) {
+                btn.classList.add('theme-accent-soft');
+                icon.setAttribute('data-lucide', 'eye-off');
+            } else {
+                btn.classList.remove('theme-accent-soft');
+                icon.setAttribute('data-lucide', 'eye');
+            }
+        }
+
+        // Actualizar Resumen Superior y Barra de Presupuesto
+        function updateStats() {
+            const totalGifts = state.gifts.length;
+            const boughtOrMore = state.gifts.filter(g => ['bought', 'wrapped', 'delivered'].includes(g.status));
+            const pendingCount = state.gifts.filter(g => g.status === 'idea' || g.status === 'bought').length;
+
+            const spentAmount = boughtOrMore.reduce((sum, g) => sum + (Number(g.price) || 0), 0);
+            const totalEstimated = state.gifts.reduce((sum, g) => sum + (Number(g.price) || 0), 0);
+            const remaining = state.budget - spentAmount;
+
+            document.getElementById('stat-count').textContent = `${boughtOrMore.length}/${totalGifts}`;
+            
+            if (state.hidePrices) {
+                document.getElementById('stat-spent').textContent = '••• €';
+                document.getElementById('stat-total-est').textContent = 'oculto';
+                document.getElementById('stat-budget').textContent = '••• €';
+                const remEl = document.getElementById('stat-remaining');
+                remEl.textContent = 'modo privado';
+                remEl.className = 'block text-[10px] font-medium theme-faint';
+            } else {
+                document.getElementById('stat-spent').textContent = formatMoney(spentAmount);
+                document.getElementById('stat-total-est').textContent = `de ${formatMoney(totalEstimated)} est.`;
+                document.getElementById('stat-budget').textContent = formatMoney(state.budget);
+
+                const remEl = document.getElementById('stat-remaining');
+                if (remaining >= 0) {
+                    remEl.textContent = `quedan ${formatMoney(remaining)}`;
+                    remEl.className = 'block text-[10px] font-medium text-emerald-500';
+                } else {
+                    remEl.textContent = `excedido ${formatMoney(Math.abs(remaining))}`;
+                    remEl.className = 'block text-[10px] font-bold text-rose-500';
+                }
+            }
+
+            // Badge en pestaña Pendientes
+            const badge = document.getElementById('badge-pending');
+            if (pendingCount > 0) {
+                badge.textContent = pendingCount;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            // Barra de progreso
+            const budgetBase = Math.max(state.budget, totalEstimated, 1);
+            const boughtPct = Math.min(100, (spentAmount / budgetBase) * 100);
+            const ideaAmount = Math.max(0, totalEstimated - spentAmount);
+            const ideaPct = Math.min(100 - boughtPct, (ideaAmount / budgetBase) * 100);
+
+            document.getElementById('progress-bought').style.width = `${boughtPct}%`;
+            document.getElementById('progress-idea').style.width = `${ideaPct}%`;
+        }
+
+        function updateBanner() {
+            const banner = document.getElementById('demo-banner');
+            banner.classList.toggle('hidden', !state.isDemo || state.gifts.length === 0);
+        }
+
+        // Chips de filtro horizontal según pestaña
+        function renderFilterChips() {
+            const container = document.getElementById('filter-chips');
+            let chips = [{ id: 'ALL', label: 'Todos' }];
+
+            if (currentTab === 'occasions') {
+                state.occasions.forEach(o => {
+                    chips.push({ id: o.id, label: `${o.emoji} ${o.name}` });
+                });
+            } else if (currentTab === 'people') {
+                const people = [...new Set(state.gifts.map(g => g.person.trim()))].sort();
+                people.forEach(p => {
+                    chips.push({ id: p, label: `👤 ${p}` });
+                });
+            } else if (currentTab === 'shopping') {
+                chips = [
+                    { id: 'ALL', label: 'Todos los pendientes' },
+                    { id: 'idea', label: '💡 Por comprar' },
+                    { id: 'bought', label: '🛍️ Por envolver' }
+                ];
+            }
+
+            if (!chips.some(c => c.id === activeFilter)) {
+                activeFilter = 'ALL';
+            }
+
+            container.innerHTML = chips.map(chip => {
+                const isActive = activeFilter === chip.id;
+                return `
+                    <button onclick="setFilter('${chip.id.replace(/'/g, "\\'")}')" 
+                        class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all border ${
+                            isActive 
+                            ? 'theme-accent-bg border-transparent shadow-xs' 
+                            : 'theme-card theme-muted hover:opacity-90'
+                        }">
+                        ${chip.label}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // VISTA 1: AGRUPADO POR OCASIÓN / FECHA
+        function renderByOccasion(container, gifts) {
+            const occasionsToShow = activeFilter === 'ALL' 
+                ? state.occasions 
+                : state.occasions.filter(o => o.id === activeFilter);
+
+            if (state.gifts.length === 0) {
+                container.innerHTML = renderEmptyState('¡Aún no hay regalos apuntados!', 'Toca el botón "+ Nuevo Regalo" para empezar a organizar el Tió, Papá Noel, Reyes o cumpleaños.');
+                return;
+            }
+
+            let html = '';
+            let renderedCount = 0;
+
+            occasionsToShow.forEach(occ => {
+                const occGifts = gifts.filter(g => g.occasionId === occ.id);
+                if (occGifts.length === 0 && document.getElementById('search-input').value.trim() !== '') {
+                    return;
+                }
+
+                renderedCount += occGifts.length;
+                const totalOcc = occGifts.reduce((s, g) => s + (Number(g.price) || 0), 0);
+                const readyCount = occGifts.filter(g => g.status !== 'idea').length;
+                const priceSummary = state.hidePrices ? '' : ` · ${formatMoney(totalOcc)}`;
+
+                html += `
+                    <div class="theme-card rounded-3xl border shadow-soft overflow-hidden">
+                        <div class="px-4 py-3.5 theme-subtle border-b theme-border flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-2xl theme-card flex items-center justify-center text-2xl shadow-xs">
+                                    ${occ.emoji}
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <h2 class="font-display font-bold text-base theme-text">${escapeHtml(occ.name)}</h2>
+                                        ${occ.date ? `<span class="text-[11px] font-semibold theme-pill px-2 py-0.5 rounded-lg">${escapeHtml(occ.date)}</span>` : ''}
+                                    </div>
+                                    <p class="text-xs theme-muted font-medium mt-0.5">
+                                        ${occGifts.length === 0 ? 'Sin regalos aún' : `${readyCount} de ${occGifts.length} comprados${priceSummary}`}
+                                    </p>
+                                </div>
+                            </div>
+                            <button onclick="openGiftModal(null, '${occ.id}')" class="p-2 rounded-xl theme-accent-soft transition" title="Añadir regalo aquí">
+                                <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i>
+                            </button>
+                        </div>
+
+                        <div class="divide-y theme-border">
+                            ${occGifts.length > 0 
+                                ? occGifts.map(g => renderGiftRow(g, 'person')).join('')
+                                : `<div class="p-5 text-center text-xs theme-faint">Toca el botón <strong>+</strong> de arriba para añadir un regalo para ${escapeHtml(occ.name)}.</div>`
+                            }
+                        </div>
+                    </div>
+                `;
+            });
+
+            if (renderedCount === 0 && document.getElementById('search-input').value.trim() !== '') {
+                container.innerHTML = renderEmptyState('Sin resultados', 'No hemos encontrado regalos que coincidan con tu búsqueda.');
+            } else {
+                container.innerHTML = html;
+            }
+        }
+
+        // VISTA 2: AGRUPADO POR PERSONA / DESTINATARIO
+        function renderByPerson(container, gifts) {
+            if (gifts.length === 0) {
+                container.innerHTML = renderEmptyState('No hay regalos para mostrar', 'Añade regalos o limpia los filtros de búsqueda.');
+                return;
+            }
+
+            const groups = {};
+            gifts.forEach(g => {
+                const pName = g.person.trim();
+                if (!groups[pName]) groups[pName] = [];
+                groups[pName].push(g);
+            });
+
+            let peopleNames = Object.keys(groups).sort();
+            if (activeFilter !== 'ALL') {
+                peopleNames = peopleNames.filter(p => p === activeFilter);
+            }
+
+            const html = peopleNames.map(person => {
+                const pGifts = groups[person];
+                const totalPerson = pGifts.reduce((s, g) => s + (Number(g.price) || 0), 0);
+                const boughtCount = pGifts.filter(g => g.status !== 'idea').length;
+                const initial = person.charAt(0).toUpperCase();
+                const priceSummary = state.hidePrices ? '' : ` · <strong class="theme-text">${formatMoney(totalPerson)}</strong>`;
+
+                return `
+                    <div class="theme-card rounded-3xl border shadow-soft overflow-hidden">
+                        <div class="px-4 py-3.5 theme-subtle border-b theme-border flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full theme-accent-soft font-display font-extrabold text-base flex items-center justify-center">
+                                    ${escapeHtml(initial)}
+                                </div>
+                                <div>
+                                    <h2 class="font-display font-bold text-base theme-text">${escapeHtml(person)}</h2>
+                                    <p class="text-xs theme-muted font-medium">
+                                        ${pGifts.length} ${pGifts.length === 1 ? 'regalo' : 'regalos'} (${boughtCount} listos)${priceSummary}
+                                    </p>
+                                </div>
+                            </div>
+                            <button onclick="openGiftModal(null, null, '${escapeHtml(person).replace(/'/g, "\\'")}')" class="p-2 rounded-xl theme-accent-soft transition" title="Añadir regalo para ${escapeHtml(person)}">
+                                <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i>
+                            </button>
+                        </div>
+
+                        <div class="divide-y theme-border">
+                            ${pGifts.map(g => renderGiftRow(g, 'occasion')).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = html;
+        }
+
+        // VISTA 3: LISTA DE COMPRAS / PENDIENTES
+        function renderShoppingList(container, gifts) {
+            let pending = gifts.filter(g => g.status === 'idea' || g.status === 'bought');
+            
+            if (activeFilter === 'idea') {
+                pending = pending.filter(g => g.status === 'idea');
+            } else if (activeFilter === 'bought') {
+                pending = pending.filter(g => g.status === 'bought');
+            }
+
+            if (pending.length === 0) {
+                container.innerHTML = renderEmptyState(
+                    '¡Todo bajo control! 🎉', 
+                    'No tienes regalos pendientes de comprar ni de envolver. ¡Disfruta de la fiesta!'
+                );
+                return;
+            }
+
+            const toBuy = pending.filter(g => g.status === 'idea');
+            const toWrap = pending.filter(g => g.status === 'bought');
+            let html = '';
+
+            if (toBuy.length > 0) {
+                const sumBuy = toBuy.reduce((s, g) => s + (Number(g.price) || 0), 0);
+                html += `
+                    <div class="theme-card rounded-3xl border shadow-soft overflow-hidden">
+                        <div class="px-4 py-3 bg-amber-500/10 border-b theme-border flex items-center justify-between">
+                            <span class="font-display font-bold text-sm text-amber-600 flex items-center gap-2">
+                                💡 Por Comprar (${toBuy.length})
+                            </span>
+                            ${state.hidePrices ? '' : `<span class="text-xs font-bold text-amber-600">Est. ${formatMoney(sumBuy)}</span>`}
+                        </div>
+                        <div class="divide-y theme-border">
+                            ${toBuy.map(g => renderGiftRow(g, 'both')).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (toWrap.length > 0) {
+                html += `
+                    <div class="theme-card rounded-3xl border shadow-soft overflow-hidden">
+                        <div class="px-4 py-3 bg-sky-500/10 border-b theme-border flex items-center justify-between">
+                            <span class="font-display font-bold text-sm text-sky-600 flex items-center gap-2">
+                                🛍️ Comprados · Falta Envolver (${toWrap.length})
+                            </span>
+                        </div>
+                        <div class="divide-y theme-border">
+                            ${toWrap.map(g => renderGiftRow(g, 'both')).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        // Componente de fila de regalo individual
+        function renderGiftRow(gift, badgeMode = 'person') {
+            const st = STATUS_CONFIG[gift.status] || STATUS_CONFIG.idea;
+            const occ = state.occasions.find(o => o.id === gift.occasionId) || { emoji: '🎁', name: 'Regalo' };
+            const isDone = gift.status === 'wrapped' || gift.status === 'delivered';
+
+            let contextTag = '';
+            if (badgeMode === 'person') {
+                contextTag = `<span class="inline-flex items-center gap-1 text-[11px] font-semibold theme-pill px-2 py-0.5 rounded-md">👤 ${escapeHtml(gift.person)}</span>`;
+            } else if (badgeMode === 'occasion') {
+                contextTag = `<span class="inline-flex items-center gap-1 text-[11px] font-semibold theme-pill px-2 py-0.5 rounded-md">${occ.emoji} ${escapeHtml(occ.name)}</span>`;
+            } else {
+                contextTag = `
+                    <span class="inline-flex items-center gap-1 text-[11px] font-semibold theme-pill px-2 py-0.5 rounded-md">👤 ${escapeHtml(gift.person)}</span>
+                    <span class="inline-flex items-center gap-1 text-[11px] font-semibold theme-pill px-2 py-0.5 rounded-md">${occ.emoji} ${escapeHtml(occ.name)}</span>
+                `;
+            }
+
+            const priceTag = (!state.hidePrices && gift.price)
+                ? `<span class="text-xs font-bold theme-text ml-1">${formatMoney(gift.price)}</span>`
+                : '';
+
+            return `
+                <div class="p-3.5 sm:px-4 hover:opacity-95 transition flex items-center justify-between gap-3 group">
+                    <div onclick="openGiftModal('${gift.id}')" class="flex-1 min-w-0 cursor-pointer">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <p class="font-semibold text-sm theme-text truncate ${isDone ? 'line-through opacity-50' : ''}">
+                                ${escapeHtml(gift.name)}
+                            </p>
+                        </div>
+                        
+                        <div class="flex items-center gap-1.5 flex-wrap mt-1.5">
+                            ${contextTag}
+                            ${priceTag}
+                        </div>
+
+                        ${gift.notes ? `<p class="text-[11px] theme-faint mt-1 truncate">📝 ${escapeHtml(gift.notes)}</p>` : ''}
+                    </div>
+
+                    <!-- Botón de cambio de estado con 1 toque -->
+                    <button onclick="cycleGiftStatus('${gift.id}', event)" 
+                        class="shrink-0 px-3 py-2 rounded-2xl border text-xs font-bold flex items-center gap-1.5 transition active:scale-90 ${st.badgeBg}"
+                        title="Toca para cambiar estado">
+                        <span>${st.emoji}</span>
+                        <span>${st.label}</span>
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderEmptyState(title, subtitle) {
+            return `
+                <div class="theme-card rounded-3xl border p-8 text-center shadow-soft">
+                    <div class="text-4xl mb-3">🎁</div>
+                    <h3 class="font-display font-bold text-base theme-text mb-1">${title}</h3>
+                    <p class="text-xs theme-muted max-w-xs mx-auto leading-relaxed">${subtitle}</p>
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // INTERACCIONES Y CRUD DE REGALOS (CON CHIPS DE PERSONAS PERSISTENTES)
+        // =========================================================================
+        function switchTab(tab) {
+            currentTab = tab;
+            activeFilter = 'ALL';
+
+            ['occasions', 'people', 'shopping'].forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tab) {
+                    btn.className = 'flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 theme-card theme-text shadow-xs relative';
+                } else {
+                    btn.className = 'flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 theme-muted relative';
+                }
+            });
+
+            renderApp();
+        }
+
+        function setFilter(filterId) {
+            activeFilter = filterId;
+            renderApp();
+        }
+
+        function clearSearch() {
+            document.getElementById('search-input').value = '';
+            renderApp();
+        }
+
+        function cycleGiftStatus(giftId, event) {
+            event.stopPropagation();
+            const gift = state.gifts.find(g => g.id === giftId);
+            if (!gift) return;
+
+            const current = STATUS_CONFIG[gift.status] || STATUS_CONFIG.idea;
+            gift.status = current.next;
+            const nextInfo = STATUS_CONFIG[gift.status];
+
+            saveState();
+            renderApp();
+            showToast(nextInfo.emoji, `Marcado como ${nextInfo.label}`);
+        }
+
+        function openGiftModal(giftId = null, preselectedOccasionId = null, preselectedPerson = null) {
+            const modal = document.getElementById('gift-modal');
+            const form = document.getElementById('gift-form');
+            form.reset();
+            document.getElementById('quick-occasion-box').classList.add('hidden');
+
+            let selectedOcc = preselectedOccasionId || (state.occasions[0] ? state.occasions[0].id : '');
+            let selectedPerson = preselectedPerson || '';
+
+            if (giftId) {
+                const gift = state.gifts.find(g => g.id === giftId);
+                if (!gift) return;
+                document.getElementById('gift-modal-title').textContent = 'Editar Regalo ✏️';
+                document.getElementById('gift-id').value = gift.id;
+                document.getElementById('gift-name').value = gift.name;
+                document.getElementById('gift-person').value = gift.person;
+                document.getElementById('gift-price').value = gift.price || '';
+                document.getElementById('gift-status').value = gift.status;
+                document.getElementById('gift-notes').value = gift.notes || '';
+                selectedOcc = gift.occasionId;
+                selectedPerson = gift.person;
+                document.getElementById('btn-delete-gift').classList.remove('hidden');
+            } else {
+                document.getElementById('gift-modal-title').textContent = 'Nuevo Regalo 🎁';
+                document.getElementById('gift-id').value = '';
+                if (preselectedPerson) {
+                    document.getElementById('gift-person').value = preselectedPerson;
+                }
+                document.getElementById('btn-delete-gift').classList.add('hidden');
+            }
+
+            renderPersonQuickPills(selectedPerson);
+            renderOccasionSelectorGrid(selectedOcc);
+            modal.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeGiftModal() {
+            document.getElementById('gift-modal').classList.add('hidden');
+        }
+
+        function renderPersonQuickPills(activePersonName = '') {
+            const peopleList = getAllAvailablePeople();
+            const pillsContainer = document.getElementById('person-quick-pills');
+            const activeClean = String(activePersonName || '').trim().toLowerCase();
+
+            pillsContainer.innerHTML = peopleList.map(p => {
+                const isSelected = activeClean !== '' && p.toLowerCase() === activeClean;
+                const safeArg = escapeHtml(p).replace(/'/g, "\\'");
+                return `
+                    <button type="button" onclick="selectQuickPerson('${safeArg}')" 
+                        class="text-xs font-bold px-3.5 py-1.5 rounded-full border transition active:scale-95 flex items-center gap-1 ${
+                            isSelected 
+                            ? 'theme-accent-bg border-transparent shadow-xs' 
+                            : 'theme-pill theme-border hover:opacity-90'
+                        }">
+                        <span>${isSelected ? '✓' : '👤'}</span>
+                        <span>${escapeHtml(p)}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectQuickPerson(name) {
+            const input = document.getElementById('gift-person');
+            input.value = name;
+            renderPersonQuickPills(name);
+        }
+
+        function onPersonInputChange() {
+            const currentVal = document.getElementById('gift-person').value;
+            renderPersonQuickPills(currentVal);
+        }
+
+        function addPersonOptionManually() {
+            const input = document.getElementById('gift-person');
+            const name = input.value.trim();
+            if (!name) {
+                input.focus();
+                showToast('✍️', 'Escribe primero un nombre');
+                return;
+            }
+            const added = ensurePersonSaved(name);
+            renderPersonQuickPills(name);
+            showToast('👤', added ? `"${name}" añadido a tus opciones` : `"${name}" seleccionado`);
+        }
+
+        function renderOccasionSelectorGrid(selectedId) {
+            document.getElementById('gift-occasion').value = selectedId;
+            const grid = document.getElementById('occasion-selector-grid');
+            grid.innerHTML = state.occasions.map(occ => {
+                const isSelected = occ.id === selectedId;
+                return `
+                    <button type="button" onclick="renderOccasionSelectorGrid('${occ.id}')"
+                        class="flex items-center gap-2.5 p-2.5 rounded-2xl border text-left transition ${
+                            isSelected 
+                            ? 'theme-accent-border theme-accent-soft' 
+                            : 'theme-border theme-subtle'
+                        }">
+                        <span class="text-xl">${occ.emoji}</span>
+                        <div class="min-w-0">
+                            <span class="block text-xs font-bold theme-text truncate">${escapeHtml(occ.name)}</span>
+                            ${occ.date ? `<span class="block text-[10px] theme-muted">${escapeHtml(occ.date)}</span>` : ''}
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function toggleQuickOccasionCreator() {
+            document.getElementById('quick-occasion-box').classList.toggle('hidden');
+        }
+
+        function addQuickOccasion() {
+            const emoji = document.getElementById('new-occ-emoji').value.trim() || '🎁';
+            const name = document.getElementById('new-occ-name').value.trim();
+            const date = document.getElementById('new-occ-date').value.trim();
+
+            if (!name) {
+                showToast('⚠️', 'Escribe un nombre para la ocasión');
+                return;
+            }
+
+            const newOcc = {
+                id: 'occ_' + Date.now(),
+                name,
+                date,
+                emoji
+            };
+
+            state.occasions.push(newOcc);
+            saveState();
+
+            document.getElementById('new-occ-name').value = '';
+            document.getElementById('new-occ-date').value = '';
+            document.getElementById('quick-occasion-box').classList.add('hidden');
+            renderOccasionSelectorGrid(newOcc.id);
+            showToast(emoji, `Ocasión "${name}" creada`);
+        }
+
+        function saveGift(e) {
+            e.preventDefault();
+            const id = document.getElementById('gift-id').value;
+            const name = document.getElementById('gift-name').value.trim();
+            const person = document.getElementById('gift-person').value.trim();
+            const occasionId = document.getElementById('gift-occasion').value;
+            const price = parseFloat(document.getElementById('gift-price').value) || 0;
+            const status = document.getElementById('gift-status').value;
+            const notes = document.getElementById('gift-notes').value.trim();
+
+            if (!name || !person || !occasionId) return;
+
+            // Guardar automáticamente el destinatario en la lista persistente de opciones rápidas
+            ensurePersonSaved(person);
+
+            if (id) {
+                const idx = state.gifts.findIndex(g => g.id === id);
+                if (idx !== -1) {
+                    state.gifts[idx] = { ...state.gifts[idx], name, person, occasionId, price, status, notes };
+                }
+                showToast('✅', 'Regalo actualizado');
+            } else {
+                state.gifts.unshift({
+                    id: 'g_' + Date.now(),
+                    name,
+                    person,
+                    occasionId,
+                    price,
+                    status,
+                    notes
+                });
+                showToast('🎁', 'Regalo añadido a la lista');
+            }
+
+            saveState();
+            closeGiftModal();
+            renderApp();
+        }
+
+        function deleteCurrentGift() {
+            const id = document.getElementById('gift-id').value;
+            if (!id) return;
+
+            openConfirmModal(
+                '¿Eliminar este regalo?',
+                'Se borrará permanentemente de tu lista.',
+                () => {
+                    state.gifts = state.gifts.filter(g => g.id !== id);
+                    saveState();
+                    closeGiftModal();
+                    renderApp();
+                    showToast('🗑️', 'Regalo eliminado');
+                }
+            );
+        }
+
+        // =========================================================================
+        // AJUSTES, DESTINATARIOS, OCASIONES Y EXPORTACIÓN / IMPORTACIÓN
+        // =========================================================================
+        function openSettingsModal() {
+            document.getElementById('settings-budget-input').value = state.budget;
+            document.getElementById('settings-brand-input').value = state.brandName;
+            renderThemeCardsGrid();
+            renderSettingsPeopleList();
+            renderSettingsOccasionsList();
+            document.getElementById('settings-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function renderThemeCardsGrid() {
+            const grid = document.getElementById('theme-cards-grid');
+            if (!grid) return;
+            grid.innerHTML = THEMES.map(t => {
+                const isSelected = state.theme === t.id;
+                return `
+                    <button type="button" onclick="applyTheme('${t.id}', true)"
+                        class="flex items-center gap-2.5 p-2.5 rounded-2xl border text-left transition ${
+                            isSelected ? 'theme-accent-border theme-accent-soft' : 'theme-border theme-subtle'
+                        }">
+                        <div class="w-8 h-8 rounded-xl flex items-center justify-center text-base border border-black/10 shrink-0"
+                             style="background-color: ${t.previewBg}; color: ${t.previewAccent};">
+                            ${t.emoji}
+                        </div>
+                        <div class="min-w-0">
+                            <span class="block text-xs font-bold theme-text truncate">${t.name}</span>
+                            <span class="block text-[10px] theme-faint">${isSelected ? 'Activo' : 'Tocar para usar'}</span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderSettingsPeopleList() {
+            const container = document.getElementById('settings-people-list');
+            if (!container) return;
+            const list = getAllAvailablePeople();
+            container.innerHTML = list.map(person => {
+                const safeArg = escapeHtml(person).replace(/'/g, "\\'");
+                return `
+                    <span class="inline-flex items-center gap-1.5 theme-subtle border theme-border px-3 py-1.5 rounded-full text-xs font-bold theme-text">
+                        <span>👤 ${escapeHtml(person)}</span>
+                        <button type="button" onclick="removeSavedPerson('${safeArg}')" class="theme-faint hover:text-rose-500 ml-0.5" title="Quitar opción">
+                            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </span>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function addPersonFromSettings() {
+            const input = document.getElementById('set-person-name');
+            const name = input.value.trim();
+            if (!name) {
+                showToast('⚠️', 'Escribe un nombre');
+                return;
+            }
+            const added = ensurePersonSaved(name);
+            input.value = '';
+            renderSettingsPeopleList();
+            showToast('👤', added ? `"${name}" añadido` : `"${name}" ya estaba en la lista`);
+        }
+
+        function removeSavedPerson(name) {
+            state.people = state.people.filter(p => p.toLowerCase() !== name.toLowerCase());
+            if (state.people.length === 0) {
+                state.people = [...DEFAULT_PEOPLE];
+            }
+            saveState();
+            renderSettingsPeopleList();
+            showToast('🗑️', `Opción "${name}" eliminada`);
+        }
+
+        function restoreDefaultPeople() {
+            state.people = mergeUniquePeople(state.people, DEFAULT_PEOPLE);
+            saveState();
+            renderSettingsPeopleList();
+            showToast('✨', 'Destinatarios sugeridos restaurados');
+        }
+
+        function closeSettingsModal() {
+            document.getElementById('settings-modal').classList.add('hidden');
+        }
+
+        function editGlobalBudget() {
+            openSettingsModal();
+            setTimeout(() => document.getElementById('settings-budget-input').focus(), 150);
+        }
+
+        function saveBudgetFromSettings() {
+            const val = parseFloat(document.getElementById('settings-budget-input').value);
+            if (!isNaN(val) && val >= 0) {
+                state.budget = val;
+                saveState();
+                renderApp();
+                showToast('💰', `Presupuesto actualizado a ${formatMoney(val)}`);
+            }
+        }
+
+        function renderSettingsOccasionsList() {
+            const list = document.getElementById('settings-occasions-list');
+            list.innerHTML = state.occasions.map(occ => {
+                const count = state.gifts.filter(g => g.occasionId === occ.id).length;
+                return `
+                    <div class="flex items-center justify-between theme-subtle px-3 py-2 rounded-xl border theme-border">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-lg">${occ.emoji}</span>
+                            <div>
+                                <span class="text-xs font-bold theme-text">${escapeHtml(occ.name)}</span>
+                                <span class="text-[11px] theme-faint ml-1.5">${occ.date ? `(${escapeHtml(occ.date)})` : ''} · ${count} regalos</span>
+                            </div>
+                        </div>
+                        ${state.occasions.length > 1 ? `
+                            <button onclick="deleteOccasion('${occ.id}')" class="theme-faint hover:text-rose-500 p-1" title="Eliminar ocasión">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function addOccasionFromSettings() {
+            const emoji = document.getElementById('set-occ-emoji').value.trim() || '🎁';
+            const name = document.getElementById('set-occ-name').value.trim();
+            const date = document.getElementById('set-occ-date').value.trim();
+
+            if (!name) {
+                showToast('⚠️', 'Escribe un nombre para la ocasión');
+                return;
+            }
+
+            state.occasions.push({
+                id: 'occ_' + Date.now(),
+                name,
+                date,
+                emoji
+            });
+
+            document.getElementById('set-occ-name').value = '';
+            document.getElementById('set-occ-date').value = '';
+            saveState();
+            renderSettingsOccasionsList();
+            renderApp();
+            showToast(emoji, 'Ocasión añadida');
+        }
+
+        function deleteOccasion(occId) {
+            const hasGifts = state.gifts.some(g => g.occasionId === occId);
+            openConfirmModal(
+                '¿Eliminar esta ocasión?',
+                hasGifts 
+                    ? 'Los regalos asociados a esta fecha se moverán a la primera ocasión disponible.' 
+                    : 'Se eliminará esta fecha de tu lista.',
+                () => {
+                    state.occasions = state.occasions.filter(o => o.id !== occId);
+                    const fallbackId = state.occasions[0].id;
+                    state.gifts.forEach(g => {
+                        if (g.occasionId === occId) g.occasionId = fallbackId;
+                    });
+                    saveState();
+                    renderSettingsOccasionsList();
+                    renderApp();
+                    showToast('🗑️', 'Ocasión eliminada');
+                }
+            );
+        }
+
+        function exportDataJSON() {
+            const dataStr = JSON.stringify(state, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const dateStr = new Date().toISOString().slice(0, 10);
+            a.href = url;
+            a.download = `lasaca-respaldo-${dateStr}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('📥', 'Copia de seguridad descargada');
+        }
+
+        function importDataJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (Array.isArray(imported.gifts) && Array.isArray(imported.occasions)) {
+                        const validTheme = THEMES.some(t => t.id === imported.theme) ? imported.theme : 'nordic';
+                        const importedPeople = Array.isArray(imported.people) ? imported.people : [...DEFAULT_PEOPLE];
+                        state = {
+                            brandName: imported.brandName || 'La Saca',
+                            theme: validTheme,
+                            hidePrices: Boolean(imported.hidePrices),
+                            budget: Number(imported.budget) || 450,
+                            people: mergeUniquePeople(importedPeople, imported.gifts.map(g => g.person)),
+                            occasions: imported.occasions,
+                            gifts: imported.gifts,
+                            isDemo: false
+                        };
+                        saveState();
+                        applyTheme(state.theme, false);
+                        applyBrandName();
+                        closeSettingsModal();
+                        renderApp();
+                        showToast('🎉', 'Datos importados correctamente');
+                    } else {
+                        showToast('❌', 'El archivo no tiene el formato válido');
+                    }
+                } catch (err) {
+                    showToast('❌', 'Error al leer el archivo JSON');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        // =========================================================================
+        // UTILIDADES UI (MODAL CONFIRMACIÓN, TOAST, FORMATEO)
+        // =========================================================================
+        function openConfirmModal(title, msg, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-msg').textContent = msg;
+            confirmCallback = onConfirm;
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+            confirmCallback = null;
+        }
+
+        document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+            if (confirmCallback) confirmCallback();
+            closeConfirmModal();
+        });
+
+        let toastTimer;
+        function showToast(icon, text) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-icon').textContent = icon;
+            document.getElementById('toast-text').textContent = text;
+            
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+            }, 2400);
+        }
+
+        function formatMoney(amount) {
+            const num = Number(amount) || 0;
+            return num % 1 === 0 ? `${num} €` : `${num.toFixed(2).replace('.', ',')} €`;
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // Arrancar aplicación al cargar
+        window.addEventListener('DOMContentLoaded', initApp);
+
+        // Registrar Service Worker para PWA offline en GitHub Pages
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .catch((err) => console.log('SW no registrado:', err));
+            });
+        }
+    </script>
+</body>
+</html>
